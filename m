@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058492;
-	b=Bxly4/5zRj5GaJi37L+VSrdZjwwGn668PYvG7OlsU8ANQcTYqtPg60pZ2VyZFJldOIfD
-	 Ohiq8vcBev+PXSWcqaGiG6ieWj1zEk4xihiZkD4SG7u68J9++Mk0mRZixNx25vENadg0a
-	 UjNRsUfhsSclx7bjOU3ZJXNXBuc9rpiK0D3PoBdOl5lffo+mzc6oAhKN9If/HlIlEGYPZ
-	 RJynlt6DnqvC/428+NwaRrVuertRvQjocCq7JSDeeFsO2ZZCJQuEBbjMyrdlyMrl1tphR
-	 P8Rltvj0Xafz1pPVRg0TGN1xTbSqrBbUicEtLZC3KKqVwj8k7LrUe0Gq8HQIfTGcUJQ==
+	t=1796058502;
+	b=kYyVZBpHUiBAX/ivlD2XkC0hDRdk7V1ua6OjY7ScFLxt7G0ju9j32IVRFAU5ug+BFl57
+	 UNnbcF6QPHBIWw5Nj46Lua2Q9TBrtvn4LKTYfM0QioTPCqWnOdlKslzlr1IMVXBfm6fPP
+	 ZFPHROaF/D7HtdlA72J8h33kd2xpr7RHCh6hUhr4oD1tVfs/KhWbnvlXqMRRNx6Kx8BdK
+	 eB40yYf062XhjD9eQM4oe6e47+sSHzcrTmoiq8f6bZHPyeyS3+sodPoAwXfEt3BZfoQl+
+	 ZW5+JtyDF2hofiSnEuC07nBmZCzWC9GMpRItDwmm8JsvjB/xfgAux/bP0xvBYA+dkEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058502;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=B/b1tm1yDpixpsRHWvVKF4aOmHNSjC67/DSEi/AsDFg=;
-	b=XPnPxnEvSglt/ui2fk+QvscR9GvYTt2shH99vvuTakj2eY52MKLzJBt7MRwG3p8lQleI
-	 Z5pcT7NJ9oQLnbz49exWKSyFWSyXVjosZ8BQFz8sI62Tu3OwYpCdDv06U5CoW0ZiWP1Ev
-	 GNjRLZwIbF0JEHmQiU4CKS5B7ejJkkWOnFVSKVK5JICLaV6wQdFarzx3oAq6hOiZK0LdS
-	 SH7PU5uWIEPpepTUx54goa6kZLVcz1MrI7diyREEqTpaaqclP8K7mz4jOE4WJJAto7c4U
-	 z1h7U0Tpu5QL3Yib95QVIQt4Urx3krsw5V/sxwpneHqriCRDBjXlL6oTAYBvjnouGhw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Cj9R/yBRutNdH8vbM2e8JXHH2kuGzKqS+rhy0YFKjy8=;
+	b=zDt/MFVpu8vgfrLb1Uqn3h4bss1kzeTs5A3Vm/Kp2+jySkYuY4juft2vDW3UrftihS1J
+	 mESXIy8BtoospY28cMsCpqf4YNIqqQXm1rDWzlekVY4XqCECfF1+y/429yCaqFkMW5uY5
+	 8v39bYVM5SgZymFkqoc+RcUbQKOzTjp2pkMejXukxrVz6IPX4aSAhCxQHW3HLcv9FrWp+
+	 uEk9uV93VBDc6Gqa4Z3SpEHQyNWHN+myFJ4wk4Cu1zPrrs8tZweXg9u9qt33YOkiyXaMC
+	 GVpr6BrKsQ8HhZpr1/PHMtV5HXm7Ivo9VvBXjsgvAtkzf0+ES6Ba6pEU3cBoNq9xX4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cQII0wvM;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FBEduXc9;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98FD4606A325
-	for <acpica-devel@lists.linux.dev>; Mon, 30 Nov 2026 17:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98FD4606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D48B7606A33B
+	for <acpica-devel@lists.linux.dev>; Mon, 30 Nov 2026 17:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48B7606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cQII0wvM
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FBEduXc9
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1F00D1595;
-	Mon, 30 Nov 2026 09:08:08 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 69E091595;
+	Mon, 30 Nov 2026 09:08:18 -0800 (PST)
 Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 5195A3F86F;
-	Mon, 30 Nov 2026 09:08:05 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9A23E3F86F;
+	Mon, 30 Nov 2026 09:08:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796058490; bh=TGFenk5phXxVCOR/TE+EjPAT0T6kLtRgI4rYAtKHNFU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=cQII0wvMSVQBIjKblhd8MBChc5ayPHcX3nODROYDvqNFyB0T3YJo3O15YrLQu36fL
-	 7ukFi7a4aWLSsA/jTiS2usaGn2OtDhORSGOllhfj1+spWKDeGka3kk/1TO6isYs+57
-	 bohXlRfiAmh3Xc/7DcOmliyyMv/3V7Urh1nCLnKc=
+	t=1796058500; bh=aDlzt9v5Nz9jJ0C7WEDU0gLP+zkNEnjaPhRmBhyXLqY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=FBEduXc9KWQsDsGxQyX3Esu/gvJEa7T0l7+X37JopfCvpOFMBITQuDYD+zxZRSxYY
+	 wK7t0CJFdBk1Ldt6ft6nyRjtNQhDb2mkYEvzDn5hERWZJAhPEqQZOTlwbm3lbOHQGG
+	 R660aIPEhLz2MyJYTyRyAAKEV7njme835vI6LZ4Q=
 From: Pierre Gondois <pierre.gondois@arm.com>
 To: linux-kernel@vger.kernel.org
 Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
@@ -59,17 +60,20 @@ Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
+	Breno Leitao <leitao@debian.org>,
 	Terry Bowman <terry.bowman@amd.com>,
 	Dan Williams <djbw@kernel.org>,
 	Morduan Zang <zhangdandan@uniontech.com>,
-	Breno Leitao <leitao@debian.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	linux-acpi@vger.kernel.org,
 	linux-edac@vger.kernel.org,
 	acpica-devel@lists.linux.dev
-Subject: [PATCH v5 00/13] CPER: Add Memory Error Section 2 support
-Date: Mon, 30 Nov 2026 18:03:09 +0100
-Message-ID: <20261130170438.323355-1-pierre.gondois@arm.com>
+Subject: [PATCH v5 01/13] efi/cper: Prevent buffer overflows in cper_dimm_err_location()
+Date: Mon, 30 Nov 2026 18:03:10 +0100
+Message-ID: <20261130170438.323355-2-pierre.gondois@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
+References: <20261130170438.323355-1-pierre.gondois@arm.com>
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -81,111 +85,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The CPER Memory Error Section allows to report memory related
-hardware errors. To support:
-- up to 64GiB DIMMs
-- DDR4 (bank group and address) and stacked 3DS technology (Chip ID)
-the record was introduced a short-term solution:
-- Validation Bit18 "Extended Row Bit 16 and 17 Valid"
-- an "Extend" field at offset 73.
-and a long term solution: a new CPER Memory Error Section 2 record.
-The new CPER record was introduced in UEFI 2.5 spec release
-(February, 2015).
+Buffer overflows/truncated messages might happen in
+cper_dimm_err_location(). To prevent them, add a length parameter to
+cper_dimm_err_location() and use scnprintf() instead of snprintf()
+to return the actual chars written to the buffer.
 
-This patchset aims to add support for this record for existing/future
-platforms that might/will use it.
+Fixes: ed27b5df3877 ("EDAC/ghes: Unify CPER memory error location reporting")
+Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
+---
+ drivers/edac/ghes_edac.c    |  9 ++++++---
+ drivers/firmware/efi/cper.c | 19 +++++++++----------
+ include/linux/cper.h        |  2 +-
+ 3 files changed, 16 insertions(+), 14 deletions(-)
 
-
-The support is mostly duplicated from Memory Error Section handling.
-Other than differences coming from the content of  Memory Error
-Section 1 and 2, differences in the support are:
-
-- v2 do not rely on a compact "struct cper_mem_err_compact" struct.
-This structure was used to support older versions of the Memory
-Error Section (1). This is not needed for the new structure.
-
-- The compact version is also used by the tracing framework.
-To avoid relying and propagating a non-standard record format,
-through trace event (cf. extlog_mem event) the new trace event
-prints each field individually.
-
-The last patch of the serie was only build-tested due to the
-absence of relevant hardware. apei_mce_report_mem_error() and
-arch_apei_report_mem_error() implementations were also removed since
-last version.
-
-It will also require a proper handling from the rasdaemon. Applying
-this last patch without rasdaemon support will silent the reports of
-Memory Error Section 2 error, cf. ras_userspace_consumers() check.
-
-Future:
-- _OSC support (if agreed)
-- Addition of arm64 tracepoints
-https://lore.kernel.org/lkml/20261023170405.000060b8@oss.qualcomm.com/
-- Emission of lossy CPER Mem error v1 tracepoints for legacy userspace
-  tools
-https://lore.kernel.org/lkml/at0rs4parlHFGI7k@hu-ashoraj-lv.qualcomm.com/
-
-
-RFC: https://lore.kernel.org/all/20260929074659.2587216-1-pierre.gondois@arm.com/#t
-V1:  https://lore.kernel.org/all/20261019145643.1877246-1-pierre.gondois@arm.com/
-- Corrections from Jonathan's review
-- New patch:
-    [PATCH v2 4/6] EDAC/ghes: Extract error report initialization
-- Last patch not in RFC as it has been reviewed by Jonathan@
-    [PATCH v2 6/6] ACPI: extlog: add Memory Error Section 2 trace event
-V2:
-- Updated ghes_edac_init_error() to ghes_edac_init_error_desc(),
-  which now only acts on the input "struct edac_raw_error_desc"
-  + added lockdep_assert_held() to ghes_edac_init_error_desc()
-- Accumulate failures with "queued |=" in ghes_do_proc()
-- New PATCH:
-  [PATCH v3 5/7] ACPI: APEI: Extract common memory failure handling
-
-V3:
-- Added <linux/bits.h> include
-- Used pr_warn_rate_limited()
-- Removed one warn for smbios handle overflow
-- Replaced __string() -> __string_len() in trace event
-
-Added patch to us scnprintf():
-- cper: Return actual bytes written by DIMM location helpers
-Added patches to increase buffer size and prevent overflows:
-- EDAC/ghes: Small buffer fixes for mem other_detail helpers
-- efi/cper: Pass buffer length to memory location helpers
-- efi/cper: Pass buffer length to DIMM location helpers
-
-V4:
-- Re-order patches + split patches following the suggestion at:
-https://lore-kernel.gnuweeb.org/linux-edac/20261124151417.GB2156781%40yaz-khff2.amd.com/
-- Update of the commit message following the new split.
-- No code changes once the serie is applied.
-
-Pierre Gondois (13):
-  efi/cper: Prevent buffer overflows in cper_dimm_err_location()
-  efi/cper: Prevent buffer overflows in cper_mem_err_location()
-  EDAC/ghes: Rationalize buffer usage in for mem other_detail helper
-  efi/cper: Use BIT_ULL() for processor and memory validation bits
-  EDAC/ghes: Extract error report initialization
-  ACPI: APEI: Extract common memory failure handling
-  efi/cper: Add Memory Error Section 2 structures
-  efi/cper: Increase memory error record buffer size
-  efi/cper: Add helpers to handle Memory Error Section 2
-  ACPI: APEI: Handle Memory Error Section 2 records in GHES
-  EDAC/ghes: Increase memory error location and detail buffers
-  EDAC/ghes: Handle Memory Error Section 2 records
-  ACPI: extlog: Add Memory Error Section 2 trace event
-
- drivers/acpi/acpi_extlog.c  |   6 +
- drivers/acpi/apei/ghes.c    |  58 ++++++++--
- drivers/edac/ghes_edac.c    | 211 ++++++++++++++++++++++++++++--------
- drivers/firmware/efi/cper.c | 137 ++++++++++++++++++++---
- drivers/ras/ras.c           |   1 +
- include/acpi/ghes.h         |   2 +
- include/linux/cper.h        | 138 ++++++++++++++++-------
- include/linux/edac.h        |   2 +-
- include/ras/ras_event.h     | 102 +++++++++++++++++
- 9 files changed, 548 insertions(+), 109 deletions(-)
-
---
+diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
+index d80c88818691..78eb9dccbbbe 100644
+--- a/drivers/edac/ghes_edac.c
++++ b/drivers/edac/ghes_edac.c
+@@ -276,6 +276,7 @@ static int ghes_edac_report_mem_error(struct notifier_block *nb,
+ 	struct mem_ctl_info *mci;
+ 	unsigned long sev = val;
+ 	struct ghes_pvt *pvt;
++	size_t len;
+ 	unsigned long flags;
+ 	char *p;
+ 
+@@ -347,21 +348,23 @@ static int ghes_edac_report_mem_error(struct notifier_block *nb,
+ 		e->grain = ~mem_err->physical_addr_mask + 1;
+ 
+ 	/* Memory error location, mapped on e->location */
+-	p = e->location;
+ 	cper_mem_err_pack(mem_err, &cmem);
++
++	len = sizeof(e->location);
++	p = e->location;
+ 	p += cper_mem_err_location(&cmem, p);
+ 
+ 	if (mem_err->validation_bits & CPER_MEM_VALID_MODULE_HANDLE) {
+ 		struct dimm_info *dimm;
+ 
+-		p += cper_dimm_err_location(&cmem, p);
++		p += cper_dimm_err_location(&cmem, p, len - (p - e->location));
+ 		dimm = find_dimm_by_handle(mci, mem_err->mem_dev_handle);
+ 		if (dimm) {
+ 			e->top_layer = dimm->idx;
+ 			strscpy(e->label, dimm->label);
+ 		}
+ 	}
+-	if (p > e->location)
++	if (p > e->location && p[-1] == ' ')
+ 		*(p - 1) = '\0';
+ 
+ 	if (!*e->label)
+diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
+index 13b3e72c3b62..70df07a1c37d 100644
+--- a/drivers/firmware/efi/cper.c
++++ b/drivers/firmware/efi/cper.c
+@@ -353,22 +353,21 @@ int cper_mem_err_location(struct cper_mem_err_compact *mem, char *msg)
+ }
+ EXPORT_SYMBOL_GPL(cper_mem_err_location);
+ 
+-int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg)
++int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg, size_t len)
+ {
+-	u32 len, n;
++	u32 n;
+ 	const char *bank = NULL, *device = NULL;
+ 
+-	if (!msg || !(mem->validation_bits & CPER_MEM_VALID_MODULE_HANDLE))
++	if (!msg || !len || !(mem->validation_bits & CPER_MEM_VALID_MODULE_HANDLE))
+ 		return 0;
+ 
+-	len = CPER_REC_LEN;
+ 	dmi_memdev_name(mem->mem_dev_handle, &bank, &device);
+ 	if (bank && device)
+-		n = snprintf(msg, len, "DIMM location: %s %s ", bank, device);
++		n = scnprintf(msg, len, "DIMM location: %s %s ", bank, device);
+ 	else
+-		n = snprintf(msg, len,
+-			     "DIMM location: not present. DMI handle: 0x%.4x ",
+-			     mem->mem_dev_handle);
++		n = scnprintf(msg, len,
++			      "DIMM location: not present. DMI handle: 0x%.4x ",
++			      mem->mem_dev_handle);
+ 
+ 	return n;
+ }
+@@ -422,7 +421,7 @@ const char *cper_mem_err_unpack(struct trace_seq *p,
+ 
+ 	if (cper_mem_err_location(cmem, rcd_decode_str))
+ 		trace_seq_printf(p, "%s", rcd_decode_str);
+-	if (cper_dimm_err_location(cmem, rcd_decode_str))
++	if (cper_dimm_err_location(cmem, rcd_decode_str, sizeof(rcd_decode_str)))
+ 		trace_seq_printf(p, "%s", rcd_decode_str);
+ 	trace_seq_putc(p, '\0');
+ 
+@@ -459,7 +458,7 @@ static void cper_print_mem(const char *pfx, const struct cper_sec_mem_err *mem,
+ 		printk("%s""error_type: %d, %s\n", pfx, etype,
+ 		       cper_mem_err_type_str(etype));
+ 	}
+-	if (cper_dimm_err_location(&cmem, rcd_decode_str))
++	if (cper_dimm_err_location(&cmem, rcd_decode_str, sizeof(rcd_decode_str)))
+ 		printk("%s%s\n", pfx, rcd_decode_str);
+ }
+ 
+diff --git a/include/linux/cper.h b/include/linux/cper.h
+index 440b35e459e5..c0b2c98ead45 100644
+--- a/include/linux/cper.h
++++ b/include/linux/cper.h
+@@ -600,7 +600,7 @@ void cper_print_proc_arm(const char *pfx,
+ void cper_print_proc_ia(const char *pfx,
+ 			const struct cper_sec_proc_ia *proc);
+ int cper_mem_err_location(struct cper_mem_err_compact *mem, char *msg);
+-int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg);
++int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg, size_t len);
+ 
+ struct acpi_hest_generic_status;
+ void cper_estatus_print(const char *pfx,
+-- 
 2.43.0
+
