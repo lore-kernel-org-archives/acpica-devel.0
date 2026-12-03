@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305243;
-	b=RhAcwtgjSNmrjfniJY2TZ9pZsVI9k7AQYVtgMhxP6wV1jrmuqe2cgpdPbP2Q1sR1w7CK
-	 LsU3MvSKm8rMr4Zp5RoOkKYlRg3SVel4270qRTip+EhwL/WEBrBFbTCGTuh6+aULjgq+Z
-	 i2pvQvB32t/ovzL208v9T3bBxyxf0573mMRmQ+oTfgzYjgjw+Uy8dj9OGOdpVhPtNX5FC
-	 e8t1EafsjPzJZ7lx5F4a434RNfr+gSeX0IorqO72Zxkx2TJKgUgm/suPkLRJ0t1VG6Zi6
-	 8BRJYy42HzfRaaDsaQoQyNYjWYN9lyabfxWPcXS1CMR9e8MKTMpS2dhOTqbmoiM95xA==
+	t=1796305250;
+	b=V2sliT0GVvzu6O/rdzG+mmCGKQwQNS9i2xKZXH5MmlK706K/5qFAgmfvcaJL36XtGfu3
+	 rvp8SfPo69s5t3xhsgouZcn28WsSB7EvxnOgFvsUqMEBhVY4fB6mXsUTIawaYY0mDyZ0G
+	 I3U+c+GtRgYf6aVmbCEU09Sh5v5Cf9yVpF/A+/avCYUcCdv/y1oKbIlQdrP9x8P5etLNt
+	 xQBUBtNiObagz4Wt4i/M7WTmbGqMFh+BqqbTsUsmEBfyni6nIltmMdedOfGX3/UUdGFe/
+	 avJjrxTwlUgGnY6r3Z49Kb/p29NMPAu+oiwbM70iqn7O0n0831+EuGA+CPDVJVNoibg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305250;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=fLKNUXz1NcKxJbNaFJkfZ4AUO0ijiMYkq2pNtb28+Kk=;
-	b=JPNJpT+NzAM4Yg0yB6C8Khz2AMFGRjBgtN/S5MrIsyI9sHekFs3y8N0u62TBYX8Op9/f
-	 VjXfPKDpnzzIvOli0SKWju9Y3zUNJuYy+OtEjxJ+cV30gv34EKbhf1KpKgCd5MYOa4J5l
-	 5J3hSmoO+oY0SBsCQ6ofzBAYO8Uc5ka3JiXp+cl3xR3tXzk3s7vb7EEr/YasNZezMisqA
-	 +ZA2d9wSua7wVO0pXqI6wxFr68hpTSgiJUB0Br9ddgErWdRcEvulX+86uZEono8s+UVas
-	 hv7IvMsdwXIYAoIWdkLpiaoV3Rek1zjSkRBfQL/a8lhHFWcfG933lNXTXGu7BWjNSXw==
+	bh=X9jY83cxhGluqNphhQrvGUVEUcbv5JHTCRCvtxwAvMk=;
+	b=JUWvEKLQ36XvFVQTKLhywKmdLeTfghMauw0B4lsnTgYx+LGbs0ufkbqeSsGBnvo5jU2y
+	 /XAqOUHItb3reiPqiSMu8PbzYckOZiJuTFYtA3EMRrefJzZYQjE7GUdQgZqyzh8SOZ5Jt
+	 MSjKZguS9d5F284LDU7tjGtYfGEXlNOihc1m5CJ8AzjRZvfCFwJG3ddXafhsyOa/QN9np
+	 +1schHWwTQAE6KbV38MteMnXezwEDtalwTahEOViFzgF5nLiBjr01BY5xUeFdWjTVlQTF
+	 0jOVT6UMgdirI7UXJ0TDyMvivyFjyMeUmTNfdcxDQc0+pmLRHgLrIiPuzx88qiPhKHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=A9xIxqW4;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hrd5hCHk;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9871606A33B
-	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 13:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9871606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5C12606A330
+	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 13:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C12606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=A9xIxqW4
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hrd5hCHk
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3FA101682;
-	Thu,  3 Dec 2026 05:40:39 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5071D176A;
+	Thu,  3 Dec 2026 05:40:46 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 44F243F7D8;
-	Thu,  3 Dec 2026 05:40:35 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 70DBB3F7D8;
+	Thu,  3 Dec 2026 05:40:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305242; bh=UgWunpiYuLCV29i0/rJkuSbQHrKvU0GHm9+Oh/Johxg=;
+	t=1796305249; bh=UQc/HhMyQtWLnxTT3uvk+Cr8pS5z2Iu26GfmDg28U0Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=A9xIxqW4jgmRj2dea+t27gNZBgQV8m7PfRyIm26JU/er9h1kZZ3QbXb6M6pjX4HqB
-	 MHCjKH4+XhqT9Z9S1UIpgf9tjWM11TgjLakCqbQjGIOiNG87wjswJk9N4YuAMz69L9
-	 HrByRgIyYRxn6hdIZbpokoQzyj5GP9XGqSwpXTa0=
+	b=hrd5hCHknhoEMysgtR7QANkXKlaHp5CoKFoSZFGF3kbpya3GRFrL/rhysO/oifOgX
+	 AIaU+dvP9WnBSRnytSzFErZDMkDll19gdqnW4fcxM8unQqnSQu2QmeUiPfceZElCBS
+	 dGnfO/S/EHaE7AVSS4W+qoAsBcSMZHCrgM3Pychk=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:08 +0000
-Subject: [PATCH v8 03/22] ACPI: APEI: GHES: track error status pool
- allocation size
+Date: Thu, 03 Dec 2026 13:40:09 +0000
+Subject: [PATCH v8 04/22] ACPI: APEI: GHES: drain deferred work before
+ freeing a source
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-3-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-4-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -87,91 +87,41 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
  sashiko-bot@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=2812;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=990;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=UgWunpiYuLCV29i0/rJkuSbQHrKvU0GHm9+Oh/Johxg=;
- b=Gfl3XD88XZiN5izwxEcwj82uHJsfXVWEjgJlxlekdruimuZIZ3pwhmKMwY79VT5uSNBUOhkwK
- 2hK+QbgfKscAy3PQXntuzcwk//79axxMuvfh4fLJd2s/6Kkcg+Cd3w6
+ bh=UQc/HhMyQtWLnxTT3uvk+Cr8pS5z2Iu26GfmDg28U0Y=;
+ b=V6+9RBoIeDqef6moxTzul/WiUJBfuyvPhsp/CWUocbw6ZPmInJoweHx6hbWqdKYcfBoWGwtQb
+ 3BxvvHUuy/UAQAEQGO+8V9oqYOC5v6qMlPC0qdJvr9x6gzvZJTn0oMy
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-ghes_in_nmi_queue_one_entry() allocates a queue node using the error
-status length read from the initial header. The subsequent full read
-accepts a shorter error status, but ghes_proc_in_irq() recalculates the
-size to free from that shorter record. This leaves part of the original
-allocation in ghes_estatus_pool permanently allocated.
+Queued error status nodes retain a pointer to their struct ghes so that
+ghes_proc_in_irq() can process the record later. Device removal stops new
+notifications, but it can free that source while previously queued IRQ
+work still holds the pointer.
 
-Store the allocation size in the queue node and use it whenever the node
-is returned to the pool.
+Drain the global IRQ work after unregistering the notification source and
+before releasing the GHES resources.
 
-Fixes: d9f608dc1564 ("ACPI / APEI: Only use queued estatus entry during in_nmi_queue_one_entry()")
 Reported-by: sashiko-bot@kernel.org
-Link: https://sashiko.dev/#/message/20260708141940.75EA51F000E9%40smtp.kernel.org
+Link: https://sashiko.dev/#/message/20260617140908.9FEA81F000E9%40smtp.kernel.org
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/acpi/apei/ghes.c | 8 +++-----
- include/acpi/ghes.h      | 1 +
- 2 files changed, 4 insertions(+), 5 deletions(-)
+ drivers/acpi/apei/ghes.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 18dc77491277..03eee0b2500e 100644
+index 03eee0b2500e..dd3a698990e2 100644
 --- a/drivers/acpi/apei/ghes.c
 +++ b/drivers/acpi/apei/ghes.c
-@@ -1348,7 +1348,6 @@ static void ghes_proc_in_irq(struct irq_work *irq_work)
- 	struct ghes_estatus_node *estatus_node;
- 	struct acpi_hest_generic *generic;
- 	struct acpi_hest_generic_status *estatus;
--	u32 len, node_len;
- 
- 	llnode = llist_del_all(&ghes_estatus_llist);
- 	/*
-@@ -1361,8 +1360,6 @@ static void ghes_proc_in_irq(struct irq_work *irq_work)
- 		estatus_node = llist_entry(llnode, struct ghes_estatus_node,
- 					   llnode);
- 		estatus = GHES_ESTATUS_FROM_NODE(estatus_node);
--		len = cper_estatus_len(estatus);
--		node_len = GHES_ESTATUS_NODE_LEN(len);
- 
- 		ghes_do_proc(estatus_node->ghes, estatus);
- 
-@@ -1372,7 +1369,7 @@ static void ghes_proc_in_irq(struct irq_work *irq_work)
- 				ghes_estatus_cache_add(generic, estatus);
- 		}
- 		gen_pool_free(ghes_estatus_pool, (unsigned long)estatus_node,
--			      node_len);
-+			      estatus_node->node_len);
- 
- 		llnode = next;
+@@ -1926,6 +1926,7 @@ static void ghes_remove(struct platform_device *ghes_dev)
+ 		break;
  	}
-@@ -1431,6 +1428,7 @@ static int ghes_in_nmi_queue_one_entry(struct ghes *ghes,
- 	if (!estatus_node)
- 		return -ENOMEM;
  
-+	estatus_node->node_len = node_len;
- 	estatus_node->ghes = ghes;
- 	estatus_node->generic = ghes->generic;
- 	estatus = GHES_ESTATUS_FROM_NODE(estatus_node);
-@@ -1467,7 +1465,7 @@ static int ghes_in_nmi_queue_one_entry(struct ghes *ghes,
++	irq_work_sync(&ghes_proc_irq_work);
+ 	ghes_fini(ghes);
  
- no_work:
- 	gen_pool_free(ghes_estatus_pool, (unsigned long)estatus_node,
--		      node_len);
-+		      estatus_node->node_len);
- 
- 	return rc;
- }
-diff --git a/include/acpi/ghes.h b/include/acpi/ghes.h
-index 7acf209061ea..56274dbe3bff 100644
---- a/include/acpi/ghes.h
-+++ b/include/acpi/ghes.h
-@@ -37,6 +37,7 @@ struct ghes_estatus_node {
- 	struct llist_node llnode;
- 	struct acpi_hest_generic *generic;
- 	struct ghes *ghes;
-+	u32 node_len;
- };
- 
- struct ghes_estatus_cache {
+ 	mutex_lock(&ghes_devs_mutex);
 
 -- 
 2.43.0
