@@ -1,69 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288559;
-	b=hQizxpHtBkoAFNkV2+4cog9hWC0jw2uo6YgccRh1C/9t/HSDDG2I4Yj1RZEZhyV1HXLW
-	 WbsYrfzKssGrLHfg9X9RF396jIWGW5xRFpBpzBZN46kmWPQsMLSCo+U6D55kr5B6kiWI2
-	 Rq+qDpdcqUPOFLTWiFZdlrVpebISIps5kscvg3XFHsODOBldDScIQHNfFlFxD8f/7tV9Y
-	 vSFX42Vh8lmRqx/lrZbgek7Yc4jjLtIfyCpqUdFPcigfF4FXau8S6p8+TMtfIUX+/QWQb
-	 LEbkCmSKvoVpNsWDaVL78L9Ove83jx/u7GJes5vu2mz0DPmPxXpyyCklP4ZBY+SdgLw==
+	t=1796305222;
+	b=j525AErUW/++ep4S1i5BAFMGTRUZKHRHRZm774DAgYYkr0jIfwxQYErPTH89ofTKqcjM
+	 eTz0UPfY0FsDVL9uEMLNQFIzFmxaLRcDPEymyRPWVokI2jsQTfIXIkE/avJKF7EjDhEqA
+	 z5KwrDmyA3AzXrqRT6uwypD/MyxkiYB+XEY9mFerObIF6KusY68YrSLsHPJ7lDhb1yRs4
+	 AGQrPpot5AGAmJv/KVDkyKSNU4IWnVGaFuRmdkqZaGY4taaUDfrouRfms40ywInTSYsBU
+	 JTlcoE8WDuu6TLzTg59udhS/L1dRH9BT5oyanPUPY50E8J7Os3935knQJZfp3z0eBwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288559;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=xXj8J1r00tU00hFEb4E9yfZL27Y09/w6XHUT+tb/Xz8=;
-	b=wUfbFhHdkhzjAe+SV2kFJNPjW7voGKGAsD9dmhTkXNEj1/+9pU3Fv6lH8beWTb77ifbr
-	 j+G8cw+NGodWv/xuu114EvVQMvLOV3NpFIlbN08pZ18HkQNUbTbSdzffIjoqn7omiQgdx
-	 ICrr4TYQw0GpXONVikHjpg2MbxqXEVpHXe0eNImc8G3xxS8u34ecKiClSb3PP5hdg1IEg
-	 S9PjQDkY8B8E5J4YSgqjI4Yo8h+B2K02wOw+Jde2OVaq8eEYVYeqPkAIFJky0nx0Q5WND
-	 cYb8RUzharMlRDTq+oW5kvyyft0HyFbYBaIhOJaBmqKhlPo//sRp0qEQXngdEpvX6iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305222;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dGh78RKLmi8RbEAHquSgrnPjLYsk+/HAD0xmRtzIorg=;
+	b=AB+IDshRvA2s05bOmr262RXFzhKdJJ3cB+tUMoppk18JUvhYyBFtoePAJSg/V9stg4dV
+	 VgwHH2MkBwmssToDWeTzSypitNAYhLxI5psuf+s7DX5VV3TXKOq5cIVduu3wySbBhFIR+
+	 lcD4sRkjbcqgboQ2WzF19LNdLO5x3P86HCjKRbvQUE1PtlHmbLBuSaBHr6RPS5SWwF/4R
+	 Qr9PvafTf7sJVq6X07cgfN4279gUqeUqXBzT5aTvpczLxfWg1NtlcVsYeetKcM+gRnJUE
+	 DdZKEP+QO5d3EAllMPvvVYyBgQAkJptyDAKnpO5BwNvX7fqPydNjK1nvxPYNS9NfAqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sbqf5eFr;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA79B606A32C
-	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 09:02:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA79B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="vtdEt2f/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A8EE7606A337
+	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 13:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8EE7606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sbqf5eFr
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 775731A1908;
-	Thu,  3 Dec 2026 09:02:34 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3C45A604ED;
-	Thu,  3 Dec 2026 09:02:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5FC1511EA1A49;
-	Thu, 03 Dec 2026 10:02:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796288553; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=xXj8J1r00tU00hFEb4E9yfZL27Y09/w6XHUT+tb/Xz8=;
-	b=sbqf5eFrPWiDD9eMLEHV1fdXeJ3+Ha/st0LljFLQVagR2pErA5a+e6D2yj4U9zLHakn+Tm
-	iTCh9/p92dFgWU2b5lGf0emT4OH57hz84F+ds+zhGDrhHpZfhH/vvM9bMm7q8kwKwmLVXU
-	HKv4CFp7bu1Aym1wLi8AkE5zjdwiAl+uc85/mmrddpAT+fGYdmMxTs0zvSYYKolFe6W3eP
-	ok5LxtpiBrx/oWeAUMqiouAp0R2sQbud581H13sl9dztv/JVLRdg6Q8cpxV63kc4Xxf8rr
-	2ldX3PBGYZxU8pbFTKjCe9VEUn+gpedaD0tBGk/r+FljMcYQWY6m12gv8dy23g==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v8 1/2] ACPI: Add basic support for ACPI 6.5 fixed clock resources
-Date: Thu,  3 Dec 2026 10:02:20 +0100
-Message-ID: <20261203090221.8601-1-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vtdEt2f/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 077CC497;
+	Thu,  3 Dec 2026 05:40:18 -0800 (PST)
+Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 393133F7D8;
+	Thu,  3 Dec 2026 05:40:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305220; bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
+	h=From:Subject:Date:To:Cc:From;
+	b=vtdEt2f/d5mdCE3Qx9vpXB3IgusrfV0fyim3iYIAStTaRy5GSW5yLScC7ztxVBEzX
+	 WSBXoVFvPU8mQQ57b1NgK6pKnJ4qnxogSrJDyt0CI1wpd2zkxwvvldF+vkEjiUuE6x
+	 FAq3NNouNSUkOM3LhfwdYo6sTKlkbmYbH5G14CkQ=
+From: Ahmed Tiba <ahmed.tiba@arm.com>
+Subject: [PATCH v8 00/22] ACPI: APEI: share GHES CPER helpers and add DT
+ FFH provider
+Date: Thu, 03 Dec 2026 13:40:05 +0000
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -73,287 +56,126 @@ List-Unsubscribe: <mailto:acpica-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:acpica-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADVxEWsC/5XR22qEMBCA4VdZct1IZszJvep7lCI51kBXl0Rsy
+ +K7Ny4U66WXE8j3h8yDlJBTKOR6eZAcllTSNNZBv1yIG8z4EWjydSbIUDJERufpnlyhZrjNyTK
+ g2ZQ+xqE3+dancQ55NJ/9JoUvaqP3TkWnnLGkivccYvp+1t7e6zykMk/55xlfYDvdOgIQFABqL
+ hrQwAE6Clsw+KY2zWtNNW66kY1Y8O/a+ectSBltuYoGvWoF2KPMd1mAPifzKnOUnZZKWCPhKIt
+ /MnbnZFFlDEww5muA41GWuyxBnZNllTuIqi5AcWPYUVa7rNjJ31BV1rY1WiBIF+Iur+v6C9Dq6
+ OmDAgAA
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
+ Hanjun Guo <guohanjun@huawei.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+ Saket Dumbre <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>, 
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, 
+ Mahesh J Salgaonkar <mahesh@linux.ibm.com>, 
+ Oliver O'Halloran <oohall@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Ahmed Tiba <ahmed.tiba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+ acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-pci@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-edac@vger.kernel.org, 
+ linux-doc@vger.kernel.org, pawel.chmielewski@intel.com, 
+ rdunlap@infradead.org, justin.he@arm.com, David.Hu2@arm.com, 
+ Michael.Zhao2@arm.com, icheng@nvidia.com, Dmitry.Lamerov@arm.com, 
+ maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
+ sashiko-bot@kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=4377;
+ i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
+ bh=hc2/2E1ilo15v6Cv3kck0I5ts1yCgSyLjCz+kY0hhb8=;
+ b=kltb+vqxbvR/VnILY0j6rbxEdlzCvwMDpCuC8l7LY5nItAhVlv0mDhUqeE5edfmh8XosW30Vc
+ oiavTp+WeatBEBl4INnlPrcohbjs/yY/roEscvxJEJXQgxcHPug4sNf
+X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
+ pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-ACPI 6.5 introduced a clock input resource descriptor, which allows to
-specify in the ACPI tables what clocks are connected to a given device.
+This is v8 of the GHES refactor series, rebased onto v7.4-rc5.
 
-This patch adds support for the most basic clock resource, which is the
-one that represents a fixed clock. The new code will then create a
-clk_hw for each fixed clock resource, which is then made available to
-the device drivers, that can obtain it through a regular call to
-clk_get(NULL).
+The rebase incorporates the relevant fixes already present in v7.4-rc5.
+Separate preparatory patches address the remaining findings reported by
+Sashiko. These functional fixes are kept separate from the mechanical
+GHES CPER helper movements to simplify review.
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+Changes in v8:
+- Rebase the series onto v7.4-rc5.
+- Retain the relevant fixes that landed upstream after v7.
+- Add separate preparatory patches for the remaining Sashiko findings.
+- Wait for RCU readers before unmapping GHES error status registers.
+- Avoid traversing the GHES device list from the EDAC driver.
+- Track the error status pool allocation size used for queued records.
+- Drain deferred IRQ work before releasing a GHES source.
+- Apply GHESv2 read-acknowledge masks without an additional shift.
+- Revalidate the error status length after copying the complete record.
+- Free an error status cache entry when no cache slot can be selected.
+- Include architecture ACPI declarations directly from efi/cper.
+- Permit multiple users to extend the shared error status pool.
+- Keep task-work allocations valid until error reporting completes.
+- Reset FRU metadata for every CPER section.
+- Validate the remaining length before reading a CPER section.
+- Keep the original GHES CPER helper movement patches mechanical.
+
+Link to v7: https://lore.kernel.org/r/20260708-topics-ahmtib01-ras_ffh_arm_internal_review-v7-0-8b3a85216cef@arm.com
+
 ---
+Ahmed Tiba (22):
+      ACPI: APEI: GHES: wait for RCU readers before unmapping
+      EDAC: ghes: avoid traversing the GHES device list
+      ACPI: APEI: GHES: track error status pool allocation size
+      ACPI: APEI: GHES: drain deferred work before freeing a source
+      ACPI: APEI: GHES: apply read-acknowledge masks directly
+      ACPI: APEI: GHES: revalidate the error status length after copying
+      ACPI: APEI: GHES: free an estatus cache entry when no slot is found
+      efi/cper: include architecture ACPI declarations directly
+      ACPI: APEI: GHES: allow the error status pool to be extended
+      ACPI: APEI: GHES: keep task work valid through error reporting
+      ACPI: APEI: GHES: reset FRU metadata for each CPER section
+      efi/cper: validate the remaining length before reading a section
+      ACPI: APEI: GHES: share macros via a private header
+      ACPI: APEI: GHES: move CPER read helpers
+      ACPI: APEI: GHES: move GHESv2 ack and alloc helpers
+      ACPI: APEI: GHES: move estatus cache helpers
+      ACPI: APEI: GHES: move vendor record helpers
+      ACPI: APEI: GHES: move CXL CPER helpers
+      ACPI: APEI: introduce GHES CPER helper configuration
+      ACPI: APEI: share GHES CPER helpers
+      dt-bindings: firmware: add arm,ras-cper
+      RAS: add firmware-first CPER provider
 
-v8: No change
-
-v7:
-- Prevent clocks from being added twice, by only calling
-  acpi_dev_init_clocks() if the clock list is empty.
-
-v6:
-- Return -EFAULT instead of -EINVAL on bad firmware data
-- Invert condition "res->type != ACPI_RESOURCE_TYPE_CLOCK_INPUT"
-- Rename acpi_platform_init_clocks() to acpi_dev_init_clocks(), and move
-  it to drivers/acpi/resource.c
-- Make sure clock index is incremented even for non-fixed clocks
-- Use non-devm variants of the clk/clkdev APIs
-- Keep a list of the acpi_device's clk/clkdev data so that they can be
-  unregistered on device removal
-- acpi_dev_init_clocks() is now called from acpi_bus_attach()
-- Add function acpi_dev_remove_clocks() to unregister the ACPI clocks,
-  called on ACPI device removal
-- Add documentation for these two functions
-- Use acpi_handle_info() instead of dev_warn()
-
-v5: Register fixed clock as "<ACPI_ID>-clkX" because we need a
-    system-wide identifier there, and we don't have the 16-characters
-    limit.
-    Register the first clock to clkdev without a name, so that
-    clk_get(NULL) will obtain it.
-    Register every other clock for that ACPI device with a "acpi-clkX"
-    name.
-
-v4: Change clock names to "acpi-clkX", because ACPI devices names can be
-    up to 17 characters long, and our clock name must be 16 characters
-    max.
-
-v3: No change
-
-v2:
-- Use the calculated clock name in devm_clk_hw_register_fixed_rate()
-  instead of the device name
-- Make sure clkres->scale is <= 2. The field is 2 bits but the value
-  clkres->scale == 3 is not defined in the spec.
-- Compute the fraction numerator using 64-bit math, to make sure it
-  won't overflow on 32-bit systems.
-- Initialize clocks only when the device_type matches
-  ACPI_BUS_TYPE_DEVICE.
-- Use a shorter name for clocks as the hard limit is 16 characters
-  including the terminator.
+ Documentation/admin-guide/RAS/main.rst             |   15 +
+ .../devicetree/bindings/firmware/arm,ras-cper.yaml |   52 +
+ MAINTAINERS                                        |    6 +
+ drivers/Makefile                                   |    2 +
+ drivers/acpi/Kconfig                               |    9 +
+ drivers/acpi/acpi_extlog.c                         |    7 +-
+ drivers/acpi/apei/Kconfig                          |    2 +
+ drivers/acpi/apei/Makefile                         |    1 -
+ drivers/acpi/apei/ghes.c                           | 1129 +------------------
+ drivers/acpi/apei/ghes_cper.c                      | 1159 ++++++++++++++++++++
+ drivers/edac/ghes_edac.c                           |   38 +-
+ drivers/firmware/efi/cper-x86.c                    |    1 +
+ drivers/firmware/efi/cper.c                        |    3 +
+ drivers/pci/pcie/aer.c                             |    4 +-
+ drivers/ras/Kconfig                                |   13 +
+ drivers/ras/Makefile                               |    1 +
+ drivers/ras/cper-esource.c                         |  356 ++++++
+ include/acpi/ghes.h                                |   11 +-
+ include/acpi/ghes_cper.h                           |  154 +++
+ include/cxl/event.h                                |    4 +-
+ 20 files changed, 1825 insertions(+), 1142 deletions(-)
 ---
- drivers/acpi/resource.c | 132 ++++++++++++++++++++++++++++++++++++++++
- drivers/acpi/scan.c     |   8 +++
- include/acpi/acpi_bus.h |   1 +
- include/linux/acpi.h    |   3 +
- 4 files changed, 144 insertions(+)
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20260220-topics-ahmtib01-ras_ffh_arm_internal_review-bfddc7fc7cab
 
-diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
-index 56df4599d360..45c056990ff7 100644
---- a/drivers/acpi/resource.c
-+++ b/drivers/acpi/resource.c
-@@ -11,13 +11,29 @@
-  */
- 
- #include <linux/acpi.h>
-+#include <linux/clk-provider.h>
-+#include <linux/clkdev.h>
- #include <linux/device.h>
- #include <linux/export.h>
- #include <linux/ioport.h>
-+#include <linux/kconfig.h>
-+#include <linux/list.h>
- #include <linux/slab.h>
- #include <linux/irq.h>
- #include <linux/dmi.h>
- #include <linux/string_choices.h>
-+#include <linux/units.h>
-+
-+struct acpi_clk_data {
-+	struct acpi_device *adev;
-+	unsigned int idx;
-+};
-+
-+struct acpi_clk {
-+	struct list_head list;
-+	struct clk_lookup *lookup;
-+	struct clk_hw *clk;
-+};
- 
- #ifdef CONFIG_X86
- #define valid_IRQ(i) (((i) != 0) && ((i) != 2))
-@@ -1172,3 +1188,119 @@ struct acpi_device *acpi_resource_consumer(struct resource *res)
- 	acpi_get_devices(NULL, acpi_res_consumer_cb, res, (void **) &consumer);
- 	return consumer;
- }
-+
-+static int acpi_add_fixed_clock(struct acpi_resource *res, void *d)
-+{
-+	static const unsigned long clk_scale[] = { 1, HZ_PER_KHZ, HZ_PER_MHZ };
-+	struct acpi_resource_clock_input *clkres;
-+	struct acpi_clk_data *data = d;
-+	struct acpi_device *adev = data->adev;
-+	struct device *dev = &adev->dev;
-+	struct clk_lookup *lookup;
-+	const char *name = NULL;
-+	struct acpi_clk *aclk;
-+	struct clk_hw *clk;
-+	unsigned long rate;
-+	unsigned int idx;
-+	char buf[64];
-+
-+	if (res->type != ACPI_RESOURCE_TYPE_CLOCK_INPUT)
-+		return 1;
-+
-+	clkres = &res->data.clock_input;
-+	idx = data->idx++;
-+
-+	if (clkres->mode) {
-+		acpi_handle_info(adev->handle, "Only fixed rate clocks supported for now.\n");
-+		return 1; /* keep going */
-+	}
-+
-+	if (clkres->frequency_divisor == 0 || clkres->scale > 2)
-+		return -EFAULT;
-+
-+	rate = DIV_ROUND_UP_ULL((u64)clkres->frequency_numerator * clk_scale[clkres->scale],
-+				clkres->frequency_divisor);
-+
-+	/* When registering a clk_hw the name must be unique across all devs */
-+	snprintf(buf, sizeof(buf), "%s-clk%u", dev_name(dev), idx);
-+
-+	clk = clk_hw_register_fixed_rate(dev, buf, NULL, 0, rate);
-+	if (IS_ERR(clk))
-+		return PTR_ERR(clk);
-+
-+	if (idx > 0) {
-+		/* When registering a clkdev the name must be <= 16 characters */
-+		snprintf(buf, sizeof(buf), "acpi-clk%u", idx);
-+		name = buf;
-+	}
-+
-+	lookup = clkdev_hw_create(clk, name, "%s", dev_name(dev));
-+	if (!lookup)
-+		goto err_unregister_clk_hw;
-+
-+	aclk = kzalloc_obj(*aclk);
-+	if (!aclk)
-+		goto err_unregister_clkdev;
-+
-+	INIT_LIST_HEAD(&aclk->list);
-+	aclk->lookup = lookup;
-+	aclk->clk = clk;
-+
-+	list_add_tail(&aclk->list, &adev->clk_list);
-+
-+	return 1;
-+
-+err_unregister_clkdev:
-+	clkdev_drop(lookup);
-+err_unregister_clk_hw:
-+	clk_hw_unregister_fixed_rate(clk);
-+	return -ENOMEM;
-+}
-+
-+/**
-+ * acpi_dev_init_clocks - Register ACPI clocks of a device
-+ * @adev: ACPI device node.
-+ *
-+ * This function will register the clock resources of the ACPI device against
-+ * the common clock framework.
-+ *
-+ * Returns a negative errno code on error, zero on success.
-+ */
-+int acpi_dev_init_clocks(struct acpi_device *adev)
-+{
-+	struct acpi_clk_data data = { .adev = adev };
-+	LIST_HEAD(list);
-+	int err = 0;
-+
-+	if (IS_ENABLED(CONFIG_COMMON_CLK)) {
-+		err = acpi_dev_get_resources(adev, &list, acpi_add_fixed_clock, &data);
-+		if (err)
-+			acpi_dev_remove_clocks(adev);
-+	}
-+
-+	return err;
-+}
-+
-+/**
-+ * acpi_dev_remove_clocks - Unregister ACPI clocks of a device
-+ * @adev: ACPI device node.
-+ *
-+ * This function will unregister any ACPI clock previously registered against
-+ * the common clock framework by acpi_dev_init_clocks().
-+ */
-+void acpi_dev_remove_clocks(struct acpi_device *adev)
-+{
-+	struct list_head *list, *tmp;
-+	struct acpi_clk *aclk;
-+
-+	if (IS_ENABLED(CONFIG_COMMON_CLK)) {
-+		list_for_each_safe(list, tmp, &adev->clk_list) {
-+			aclk = container_of(list, struct acpi_clk, list);
-+
-+			list_del(&aclk->list);
-+			clkdev_drop(aclk->lookup);
-+			clk_hw_unregister_fixed_rate(aclk->clk);
-+			kfree(aclk);
-+		}
-+	}
-+}
-diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
-index 9218264f8da1..34f6172c2f81 100644
---- a/drivers/acpi/scan.c
-+++ b/drivers/acpi/scan.c
-@@ -621,6 +621,8 @@ static void acpi_device_del(struct acpi_device *device)
- 	if (device->remove)
- 		device->remove(device);
- 
-+	acpi_dev_remove_clocks(device);
-+
- 	device_del(&device->dev);
- }
- 
-@@ -816,6 +818,7 @@ int acpi_device_add(struct acpi_device *device)
- 	INIT_LIST_HEAD(&device->wakeup_list);
- 	INIT_LIST_HEAD(&device->physical_node_list);
- 	INIT_LIST_HEAD(&device->del_list);
-+	INIT_LIST_HEAD(&device->clk_list);
- 	mutex_init(&device->physical_node_lock);
- 
- 	mutex_lock(&acpi_device_lock);
-@@ -2444,6 +2447,11 @@ static int acpi_bus_attach(struct acpi_device *device, void *first_pass)
- 		return 0;
- 	}
- 
-+	if (!device->flags.visited &&
-+	    device->device_type == ACPI_BUS_TYPE_DEVICE &&
-+	    list_empty(&device->clk_list))
-+		acpi_dev_init_clocks(device);
-+
- 	if (device->handler)
- 		goto ok;
- 
-diff --git a/include/acpi/acpi_bus.h b/include/acpi/acpi_bus.h
-index fad52a96d613..5b0710057465 100644
---- a/include/acpi/acpi_bus.h
-+++ b/include/acpi/acpi_bus.h
-@@ -466,6 +466,7 @@ struct acpi_device {
- 	struct list_head physical_node_list;
- 	struct mutex physical_node_lock;
- 	void (*remove)(struct acpi_device *);
-+	struct list_head clk_list;
- };
- 
- /* Non-device subnode */
-diff --git a/include/linux/acpi.h b/include/linux/acpi.h
-index 9d3f039ebd94..7c05a119388b 100644
---- a/include/linux/acpi.h
-+++ b/include/linux/acpi.h
-@@ -571,6 +571,9 @@ int acpi_check_region(resource_size_t start, resource_size_t n,
- 
- int acpi_resources_are_enforced(void);
- 
-+int acpi_dev_init_clocks(struct acpi_device *adev);
-+void acpi_dev_remove_clocks(struct acpi_device *adev);
-+
- #ifdef CONFIG_HIBERNATION
- extern int acpi_check_s4_hw_signature;
- #endif
+Best regards,
 -- 
-2.47.3
+Ahmed Tiba <ahmed.tiba@arm.com>
 
