@@ -1,69 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147828;
-	b=5FrpZ0FXShCVUmdFAjfsrrvrutk+FEcsjQBORezzx8lD83/GM8XBqmZoZG2TtgVJ/SD4
-	 LGJksumHcM0bhPHe8/55OYIBGxWV6W2maSRYFlWQ/iLGNJUbpIbovp/6VKt8j7ySDcc/J
-	 0UEyKgslWhx9NGUn7ifxNEX3J6AVtyJBzR7LajxLxDdqa6Yjq2pz0eT5Jgo+ea0TYhap0
-	 qevB/+Uz63XOETE8GiBvASDouUk827PYSHIWPTIAyQHInETnhIBNJyvHW/WiK2aOULQj1
-	 PkmeV3WyEKjwDDd16MpOL00WpUBLbNI8rdddwErtvO2BEsKzkc+cBsd3p9nkQyYkkyw==
+	t=1796288559;
+	b=2gy2+YUmfUYzrzdpn/f5trzLC9pWUiD/YkUXtkHIgo5WMbsO7Rp6Y4NPtZVSi10PvnHn
+	 +ojHBoqxxBSdV7P7C3at/1x9DlCKqMpPe7XCFz6wnBHsaV+1+2K2CpcCCh0l/fN2ynVWF
+	 r32sZQBxXJJbPMg1pO3752Lp+4UnNUTk4SvV4jsYGu2rdaKeP9C31or/g3tPZxVXAYIM2
+	 urQjiNKTtLqYkJSZBh+0z2HLlh00TS+0sXFWstMYymtI4IaOmPA3vE1rT6YG9y63X+IRg
+	 wDvoT2ntPezHlbnhCjoPrMSEwpph63hJPNxW4/DcKG6CtZ3REd/7sxnKxFBosBjQfRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147828;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Debian-User;
-	bh=EjgMqF4dX8neFX3AqGDX1hOeQAoNQrRU/4SSN/A2Czw=;
-	b=aIk2m31iA7cqeNfPKAtDDGPeZcMes4yIlibFD6OnS1GxUJs1q9xc3rKY2qKdAbXxGN3/
-	 7rAoE6mWIVZKUnxTHI0zMIt4vBwhiqc+9O1ubaspWsjmdytkbtaSWSxoCfKPrpJ9EW2Xq
-	 eoWvPAXikWNAJTU/E56DvqtMTVk/VdH8DJxFRNu++I+nLQ8e31FNAr5xwWZB4UjOeRGRs
-	 yZ1OsQgljnNnT7FxiHJKWMnhx3d3VwMLcP5P9aD2tPMsukzFDW/YLp6wtDWN6XMb4aQIc
-	 IX9GkoOq+maBdvHEErj8DCCK6qR9u+6S1rJuJC2IQB9a7uy5CDgEjuvx8eAlTjnTaZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288559;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=xA49NAlbubeqty5blvyVl0OTcJM0rtsA0+MCsqCPayI=;
+	b=G9rTF2z8IHUl9GJEOitizoby4vpqfyeAAmJoyQ7Oqqh5Qd8052EIiK5t/abDNe8+0Jfg
+	 bdYy7KlPW7xnfsRbypCk/9cVfkLPjT7/u/jZM7XNHyvzLTYBy6wiXXXKrFzIWvrpIIs3q
+	 q6zVY5g/k/639Be4ALTbYqc+Czu0LWX0drN3b3m5t0eE6d3baGT5FLePNvZnSC3KBAEed
+	 hOep2q+gE8ZtNJur+fAzxbGycSVStgD8B215RKY9+d5mqrNjLu8vfmS5cA5ibTB+w2+N7
+	 qRlRyusBWf/BpJ92yhcS+wwVO7b0FtXmkjT20VuQnGxYbIcQmM5ZrdFkWp9KRCG5nDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=aLRI4XJG;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hYiNNreV;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24346606A31A;
-	Tue,  1 Dec 2026 17:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24346606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA1C606A32F
+	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 09:02:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA1C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=aLRI4XJG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=EjgMqF4dX8neFX3AqGDX1hOeQAoNQrRU/4SSN/A2Czw=; b=aLRI4XJGHtdgh7atL4fV77Bkkv
-	eLy9C/HQ/fJiKkhGq/8ybhcVyTD3T2Wk+iILPNz+DdvhH4aaQsue0bUUYEIiE5Ol6GXAP60hXnSZl
-	S8vGqJE1ipuDPPLTJbwqzINisoHBMTH8qw60SSk4dxaT+70iYKQRILVYlJQ+likvKammcukyb5AAt
-	y+wtOW6vpjM8wpKI0a8Qizilk5W6HXih0Ko408e1jSXmKXBys0zOv5+J/KE4b3kVZphhG1XeoXMfv
-	zfc3poWaACLk5YUr7H295vw7TQHLvvyH3QpUl3mWjrSRfmSFzbCRPSG+Tv8wN2IZl8eT8FyA8ATda
-	akd9AcPw==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <leitao@debian.org>)
-	id 1xYS62-000v10-1G;
-	Tue, 01 Dec 2026 17:56:54 +0000
-Date: Tue, 1 Dec 2026 09:56:48 -0800
-From: Breno Leitao <leitao@debian.org>
-To: Pierre Gondois <pierre.gondois@arm.com>
-Cc: linux-kernel@vger.kernel.org, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Len Brown <lenb@kernel.org>, Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, 
-	Hanjun Guo <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Shuai Xue <xueshuai@linux.alibaba.com>, Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>, 
-	Pawel Chmielewski <pawel.chmielewski@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, "Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>, 
-	Terry Bowman <terry.bowman@amd.com>, Dan Williams <djbw@kernel.org>, 
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev
-Subject: Re: [PATCH] ACPI: extlog: Report error severity using GHES bindings
- in MCE
-Message-ID: <aw8KVxUXrLGXEI5B@gmail.com>
-References: <20261130172112.348520-1-pierre.gondois@arm.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hYiNNreV
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 59C05C2AC55;
+	Thu,  3 Dec 2026 09:02:47 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 01527604ED;
+	Thu,  3 Dec 2026 09:02:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CCB3C11EA1D22;
+	Thu, 03 Dec 2026 10:02:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796288555; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=xA49NAlbubeqty5blvyVl0OTcJM0rtsA0+MCsqCPayI=;
+	b=hYiNNreVSYo51iESGvQE3ddhyIMXxDuJ85xKsm9nDUKVqfMBki+FHQuNdNdWPSZ1mXroan
+	zDMTYlHEnDyCIaaLbHCW3fwpuLDOVHQGwhF1HOYC3Pn7fTedJxin+F3tMWCIFHhDd6j8bC
+	JjQD15UAovxW0bmK1ZraPxitHmSwoIrFdWdq71DlC5LhwNnKg2ZbkW4ZmIzjXHE8gj+LZF
+	tnXf3EeAr1VpC/RZn8tC1ytTQl4Ct4RmoOZAtlnR3/C4v2+SCiIEiKNWytXb0PIiZjZckH
+	gmtknKA+bAixiQy5NpiDEpbNpZJ0KOzoyPByLGqcRBD65wcezELriQU/wKwN1w==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>
+Cc: linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	acpica-devel@lists.linux.dev,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v8 2/2] clk: Search clocks of ACPI device with its companion device
+Date: Thu,  3 Dec 2026 10:02:21 +0100
+Message-ID: <20261203090221.8601-2-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203090221.8601-1-paul.cercueil@bootlin.com>
+References: <20261203090221.8601-1-paul.cercueil@bootlin.com>
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -73,21 +76,80 @@ List-Unsubscribe: <mailto:acpica-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:acpica-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130172112.348520-1-pierre.gondois@arm.com>
-X-Debian-User: leitao
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Nov 30, 2026 at 06:21:09PM +0100, Pierre Gondois wrote:
-> MCE extended logs report raw CPER severity values to
-> log_non_standard_event(). GHES relies on the GHES bindings in
-> ghes_do_proc(). The rasdaemon interprets the severity
-> as a GHES_SEV_* value.
-> 
-> Translate the CPER severity with ghes_severity() before reporting
-> the event.
-> 
-> Fixes: a2995f7dab51 ("ACPI: extlog: Trace CPER Non-standard Section Body")
-> Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
+If the device passed as argument to clk_get() has a companion ACPI
+device, use it to search the clocks, if we can't find the clock using
+the regular path.
 
-Reviewed-by: Breno Leitao <leitao@debian.org>
+The argument for this, is that ACPI clocks are registered to clkdev
+using the companion ACPI device's name, before the regular device object
+is created.
+
+Note that a wildcard clkdev entry with dev_id == NULL shadowing a clock
+registered for the ACPI companion device is not really a concern: those
+clocks are named "acpi-clkX" so if it happens it would be on purpose.
+
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
+
+v8: Reword commit message
+
+v7:
+- Search for the ACPI clock after the regular path.
+- Do not recurse with the ACPI device, as we want to create the clk with
+  the regular device and not the ACPI companion device.
+- Only search clocks with the ACPI companion device if its name differs
+  from the main device
+
+v6: New patch
+---
+ drivers/clk/clkdev.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
+index 919fc680ae4d..8bd7cd9b25e0 100644
+--- a/drivers/clk/clkdev.c
++++ b/drivers/clk/clkdev.c
+@@ -6,6 +6,7 @@
+  *
+  * Helper for the clk API to assist looking up a struct clk.
+  */
++#include <linux/acpi.h>
+ #include <linux/module.h>
+ #include <linux/kernel.h>
+ #include <linux/device.h>
+@@ -100,7 +101,10 @@ EXPORT_SYMBOL(clk_get_sys);
+ struct clk *clk_get(struct device *dev, const char *con_id)
+ {
+ 	const char *dev_id = dev ? dev_name(dev) : NULL;
++	struct acpi_device *adev;
++	const char *acpi_dev_id;
+ 	struct clk_hw *hw;
++	struct clk *clk;
+ 
+ 	if (dev && dev->of_node) {
+ 		hw = of_clk_get_hw(dev->of_node, 0, con_id);
+@@ -108,7 +112,17 @@ struct clk *clk_get(struct device *dev, const char *con_id)
+ 			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
+ 	}
+ 
+-	return __clk_get_sys(dev, dev_id, con_id);
++	clk = __clk_get_sys(dev, dev_id, con_id);
++
++	if (PTR_ERR(clk) == -ENOENT && dev && has_acpi_companion(dev)) {
++		adev = ACPI_COMPANION(dev);
++		acpi_dev_id = acpi_dev_name(adev);
++
++		if (strcmp(dev_id, acpi_dev_id))
++			clk = __clk_get_sys(dev, acpi_dev_id, con_id);
++	}
++
++	return clk;
+ }
+ EXPORT_SYMBOL(clk_get);
+ 
+-- 
+2.47.3
+
