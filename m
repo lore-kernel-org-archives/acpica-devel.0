@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305292;
-	b=GREaNYj/LxqMzJFxgETCni06Qv3mi4RbwyYNwkLDyZB4myuQjE5Iro4rfCiCoiO9GgHA
-	 djCGex7XxQUGQP2L2ix9DaV+WrCQGO9tLDP/99veT6OC0GvFtzzi83Cx17JLYJOa5rHfV
-	 rqjyKCMhwkF0kjXcc4OPyPR1tXGwDvQ8dcD8NFT/fdXMnM0gn8ne9grLkxgrXc/Ij0/sS
-	 HMGvmlcmfxV5VHPUuUtakOMV5xWUCEbuC+Jw3Y1gKAGprdjlr/ovhxF1TLsouakBW0Mfe
-	 kIe6vGnTiAMbe3qOeJblIupnNinTHRP9ggd30DVF0uorjGZA7cF1DJsNqn40Ux0qIJw==
+	t=1796305299;
+	b=Kgx5qbnHSr7i1KaOH17YAxrMRZQ2du371zsOvbBEoSVBlB6FuV/Id3yUYPvCeYWni6Bc
+	 HHcop8R5IvXS0Hlwv6vzmhun3vI5XGtnlffiORnGDY3acMoClnVggMinuqrPEyLkCy3KU
+	 dzkpCCfQxsICPB4GPC1g9UyH0jlecxt9oyOC/Obe5Zh0b3U4wZhczIHKcMK/y4jBCWO0J
+	 zlFtbSjUNng1nOIXn02rHyk1pSe9ISSOcEFVslfk9BZk8magrDdjuYUYETo0gZqAz1Ooi
+	 E6EuwCvBaUbH92k+lxqSXTMoOpRfcmLOm9E43+E7yIAw2x4lqZL3o/i5Iu/YkiODrlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305299;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=3mOw/nSAfQiZ1BYw1V51eE+Zkq1IJUjBL4DvAzDQr8E=;
-	b=vuny7c/Vw4sJMo/XdKEZKSIDmJl/HEUV2wBHyH2+jdlWcvoL8LSQaYDblS/i8/kWL6iG
-	 n5ztmZ+5+QajpLnI86fUO9JY/GdAoy6koqLv7Xd5kTgOCtyPWnQup5fBV+wM1DEfRLZVh
-	 vTP3fX84N769BizHeO2hc8haHRVoqbwfPvLPUdmHUNeYZXMriOP80rv9pdbt3+YXxwhAG
-	 o8UPvyaLfrWAmTnLZu0B8ABzwz9tg2p+ll1jn/EEp2fLsKmnU04fP5x0PtmK0RUvXzKB+
-	 VaO+XWYbKsu1Q+ThWtMvEL1dGXf352ErgXP4bhDZlIRtaMgtLQObmVPcI0S2SfT+XxQ==
+	bh=WPD682wJaRAjAv9fRGJT1iiWtNRAbB2cKw2/CkCfeIo=;
+	b=nhdoEwv+u72qYmHaI22icU5Pnl1gKMfk2JV5ODiQ9MQ41Ucu5b7G9wy31a4aLrYd81Kv
+	 5mVrsM4IvpVZRSQBXZbFUrNtvxdXet542KhDaf6rcmmvI+1gn7hIA+d/u7x5AmYLKgdQ8
+	 4FVknu+m3P/OcyMEvfUL1YKuwX1OmCzMt0o/VKgMgvCugDnDDQmXF0sYPDaZfFcE8cKqZ
+	 VyfZCs2L6Bw8eGOp2gFCDHKtw/6IiENNHaI4zf9yUp/0AO1ugbDxtLvLa024mTsKMUOQi
+	 iByIRJ/Tpa3YjO/wVwpgc5LbDbqBW1JKggW/ViqxeOgrS/PyKBtNWscFdctuAFIFMOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f9qEItyV;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mq77vrSW;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 856A8606A33B
-	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 13:41:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 856A8606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AFFB1606A32F
+	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 13:41:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFFB1606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f9qEItyV
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mq77vrSW
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 396DE176A;
-	Thu,  3 Dec 2026 05:41:28 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 45B07497;
+	Thu,  3 Dec 2026 05:41:35 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6CDFF3F7D8;
-	Thu,  3 Dec 2026 05:41:24 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 67E823F7D8;
+	Thu,  3 Dec 2026 05:41:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305291; bh=Zg5CroJ1hTJ74NQKSNoiVmjyuCYXqlICjJ12uwHqakw=;
+	t=1796305298; bh=fHJWKvQLxI4LTMwFRqJHShofLPCAz6Q8KuvdSs4tvrA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=f9qEItyVJAMTk1e12TcxZi1Z7RLvnF237ljSRawbEKdhCpMNkheeeGITzBjhnBMsF
-	 ZUc7QUqxGNa3BW5Daq49Eg+Luol22gaXlvUtKXEelO9s1niR/oUqDF4w39q3oTElmY
-	 Hs1TtSzUFHzPQkr1/pmIXUeHLGQWTrn6VBcETjYY=
+	b=mq77vrSWCn1oois3bqkwU3v4DEcl9yE47i3jS+IshALSrdQz/c/iNwFvU0+RK8Bw8
+	 Vn1uG1gn1wtdWPD6mOl8EsybeMHVfsfq1ZYlNJVkt67Q51kVS9k8s6Fj8bfAryuSg6
+	 +5C9QrfX5lWxIU/y0Swg1d4YWQzu5zlNKbw0obWE=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:15 +0000
-Subject: [PATCH v8 10/22] ACPI: APEI: GHES: keep task work valid through
- error reporting
+Date: Thu, 03 Dec 2026 13:40:16 +0000
+Subject: [PATCH v8 11/22] ACPI: APEI: GHES: reset FRU metadata for each
+ CPER section
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-10-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-11-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -87,55 +87,44 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
  sashiko-bot@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1621;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1273;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=Zg5CroJ1hTJ74NQKSNoiVmjyuCYXqlICjJ12uwHqakw=;
- b=fNmePew8BAOJEttq2N0TchRCtjfqf5pOJ+qGzRCdiHA6BJWRfxZ1pJSeFmAMwnfk33/tAvnfM
- VmVhTYaCJJ/CqX3b6kuc6EmZDCYOCZ/m27s/pGOyVyVuOWtShQOOFQ5
+ bh=fHJWKvQLxI4LTMwFRqJHShofLPCAz6Q8KuvdSs4tvrA=;
+ b=W9guraVuJ3TD5dEfpkB3KqcLfhil/7vQ93BVYjzb83lXTZiRypgBga9dXjYIf7IaoWTaFCSFj
+ nIcP9xLm3JPAmTVAmC/g5JtNQRtUsfdu09wuINciLHeoyf4j9HvwElz
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-memory_failure_cb() returns its task-work allocation to
-ghes_estatus_pool before handling the result from memory_failure(). When
-memory_failure() returns an unhandled error, the diagnostic path reads
-twcb->pfn after the allocation has been returned to the pool and may have
-been reused.
+ghes_do_proc() initializes the FRU ID and text only once before walking
+all sections in an error status block. A section without FRU validation
+bits therefore inherits metadata from an earlier section and reports the
+wrong FRU through the non-standard event tracepoint.
 
-Keep the task-work allocation valid until result handling and diagnostic
-reporting have completed. Return it to the pool through a common cleanup
-path after its final use.
+Reset both values at the start of every section before applying the
+validation bits from the current section.
 
-Fixes: c1f1fda14137 ("ACPI: APEI: handle synchronous exceptions in task work")
+Fixes: 297b64c74385 ("ras: acpi / apei: generate trace event for unrecognized CPER section")
 Reported-by: sashiko-bot@kernel.org
 Link: https://sashiko.dev/#/message/20260708144441.6E1181F000E9%40smtp.kernel.org
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/acpi/apei/ghes.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/acpi/apei/ghes.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index b48b1f56a429..94f539f5d676 100644
+index 94f539f5d676..84a8b7ee911f 100644
 --- a/drivers/acpi/apei/ghes.c
 +++ b/drivers/acpi/apei/ghes.c
-@@ -521,14 +521,15 @@ static void memory_failure_cb(struct callback_head *twork)
- 	int ret;
- 
- 	ret = memory_failure(twcb->pfn, twcb->flags);
--	gen_pool_free(ghes_estatus_pool, (unsigned long)twcb, sizeof(*twcb));
--
- 	if (!ret || ret == -EHWPOISON || ret == -EOPNOTSUPP)
--		return;
-+		goto out;
- 
- 	pr_err("%#llx: Sending SIGBUS to %s:%d due to hardware memory corruption\n",
- 			twcb->pfn, current->comm, task_pid_nr(current));
- 	force_sig(SIGBUS);
+@@ -998,6 +998,9 @@ static void ghes_do_proc(struct ghes *ghes,
+ 	apei_estatus_for_each_section(estatus, gdata) {
+ 		sec_type = (guid_t *)gdata->section_type;
+ 		sec_sev = ghes_severity(gdata->error_severity);
++		fru_id = &guid_null;
++		fru_text = "";
 +
-+out:
-+	gen_pool_free(ghes_estatus_pool, (unsigned long)twcb, sizeof(*twcb));
- }
+ 		if (gdata->validation_bits & CPER_SEC_VALID_FRU_ID)
+ 			fru_id = (guid_t *)gdata->fru_id;
  
- static bool ghes_do_memory_failure(u64 physical_addr, int flags)
 
 -- 
 2.43.0
