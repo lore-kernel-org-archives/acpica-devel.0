@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305271;
-	b=r6KVAaeF7y9kHamYn39MKA6/HHNaoOwhSjxc7mipdL8EjojF0T0FYK7f61Y8Xt0odAuc
-	 wgWuski9S4pvAsSfOlSKLJ1XZfRlV0hYewtT77MowfNm1FT99lCfkJwY1Dtkf6oR7FrX7
-	 0v8tJN1GRTgcbgGtJnzMtQVm+0vVBRgOZnGI9YP8kudyKu7z3RF5+Z6laCcJL3v9l96Ae
-	 XS3kt/KwuRmQSJu7X2vpV/vTyDHvxDlXE05LiPSrZL98xUSXVlUmn+DAyd5duSVrfOA4i
-	 OG0rXtRXjZWe4hCHp7OhSQJX0NAQzVvP4jO6cRWKCRzGE2jfdBpPAGFsuNf2Gs17ZeQ==
+	t=1796305278;
+	b=sQ+gyIgkRPceeJxSMoUk3HVY9EOAAZeuHAmOomK/3L/bnVRnr8nNxfy2a8X46kho2DoZ
+	 kx3tCxCX+fixYkLwEoS4oVxuNQoICd4zZQEJpOfVFmlWtjrOeRMDzgWNZunrUvE3OeCCc
+	 pmmxIHFosK4MFtG10oyBYn68j/h2vRZ9KmdO7+5Gt+3C0lxXGRoannk8ez6G5telwZytm
+	 tikH3oieodpSO0pc9zlQhQlaglntte1R2eKTxsE4Nlot7tAHA1QprHV6ILJmFcuTm+STU
+	 NPOg8NKD+mSmxjNJU/R0pMQl2vqnsQBDwbbmqWbbzc0UduAGQ+f3EoJY/vwc0SANtvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305278;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Z2SpmBWLPFryTEsh3C4KYWnS9hLW6KI7mx9Am1yE86M=;
-	b=qAt/xb1k8b8AkV0GpyQRKKC2TlasHuNxkleXXE8jt1WeX/yIS/E1R7ilPXyXV4NprB0T
-	 EIVUd+BKALXiZmg3qbxeEaeeEhVQDuIyHBDifP8PjvysG74GMl+OHoqJvH3dKorp4zOOf
-	 +z67XckyFZ2ikEwnn5BtFOUmQBWrbBkcUhtH+KMlI8jzrPtq4NlCfATzzDpKImGclyAR7
-	 o5G+tbDQvt5TfjY542Ta1tEw2AQ9luYZg0T+pqSp0DZMXUquu0Cu7jSSqgajwjpg3sMJw
-	 oz4Lu5waOYe7y4z4pDRDmHJ4643fPXmN3f500tkPFeB/NEPP9zYW65smD+zQNOhBs6g==
+	bh=cMqVqyoTPOSjUBM/EJoBiZ/y1ZVv6iSONbzGBQjxlwM=;
+	b=keyKTq0YPS3Q3cwcz7Zi6vYsyPYkRAg0WqVJ0JIdLwJk0eP7YdHaI+PPAIDFZxlPIIzu
+	 9PSzZWjhmW7U5eehkPzKADXWJI4iYnVK5CbbMoBBR7QUFS8EpLSXYLvYQ0n/Vm1xj1V/c
+	 zqvJcVVwDponYr1ZoHPiDUTHMwIlf68yA/o3UigtijasDxphtkwqYVLjfDmEY1lLaweN1
+	 3gCAkilUv6yT/X1CpujRolmd8bmSqLXy35cM0hMQmskXkOG2BWOL3iv1xm6BnGxOwJFid
+	 MNLU1UQNrYRU7LNWOeUPkHl/z7suraSpSizBnbbDFn2qVnsyEpPsAiEx/RqOJdknqCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jofXphnw;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=boHuoqOG;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91E66606A336
-	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 13:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E66606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2355606A682
+	for <acpica-devel@lists.linux.dev>; Thu,  3 Dec 2026 13:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2355606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jofXphnw
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=boHuoqOG
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 49BE5152B;
-	Thu,  3 Dec 2026 05:41:07 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4A2171682;
+	Thu,  3 Dec 2026 05:41:14 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 846ED3F7D8;
-	Thu,  3 Dec 2026 05:41:03 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 768243F7D8;
+	Thu,  3 Dec 2026 05:41:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305270; bh=nPqxEA4YyBTdfkTZ9YzN8B+TH9lIpks1JaQVE/HLm04=;
+	t=1796305277; bh=tz2Mx0w0DvwU0ZojoaADaemIuXVVwgWXtvX7gR2q9bA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jofXphnw5NRJp/aqnYOilIkvDr4DDTe7vLUt1Nq1+eSW07g2mO/pegSnBTWIho1YK
-	 tY1dnpxpr2m7pmzFFduqDeZmLJKiIU27qeiz7NUNqHP7WSYQ/VtezNO0GuS1Rf6jGW
-	 PzxIdLEd5uFICgCOJfpwwkT70gFMo+nbTIhzorD8=
+	b=boHuoqOG3gy75abqNpTuMxhQpnGHoiLRZ+6t89LwlQ+zN/QBC3fcF2W0lhublKAfk
+	 yDvkcrLyMnnbn6pLabzd6P3hUrhnUmPS46jdFpmv440c1538udaatWjfZ5eT599yFm
+	 UhW70/xvI23LBNlpPuQj9S5OtpZz+VAWcEfCYif8=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:12 +0000
-Subject: [PATCH v8 07/22] ACPI: APEI: GHES: free an estatus cache entry
- when no slot is found
+Date: Thu, 03 Dec 2026 13:40:13 +0000
+Subject: [PATCH v8 08/22] efi/cper: include architecture ACPI declarations
+ directly
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-7-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-8-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -87,44 +87,41 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
  sashiko-bot@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1148;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1069;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=nPqxEA4YyBTdfkTZ9YzN8B+TH9lIpks1JaQVE/HLm04=;
- b=kMovu2eQ2C4RJD5nXm62zb1euKaKn5RNlV0GE6DPdPsjt1C4iIEk5uaRld1QoG2nllJprIdl+
- YIAZRS/MBdkAib4xHEh+yGvRpD2dsy3xlzSWqQjKoYH2H0t7nYjzIN9
+ bh=tz2Mx0w0DvwU0ZojoaADaemIuXVVwgWXtvX7gR2q9bA=;
+ b=ES5IrT0ZeF8BVpw/IT9dsrnzaB66D2aLz8en5WF/fqFW09kZt8S9IYZ8QUwG3XwFNThl8ny+W
+ KZQ9ZylCLzpAO7j2l8KeeJJ8VISLzwV85hGb4K5ym9XZ5br2pP+Pkhl
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-ghes_estatus_cache_add() allocates a new cache entry before looking for a
-slot. If every populated slot has a zero average period, the selection loop
-can leave slot at -1. The unpublished entry and its allocation counter are
-then leaked.
+cper-x86.c calls arch_apei_report_x86_error(), whose declaration is
+provided by asm/acpi.h. The declaration is currently available only through
+an indirect include when ACPI is enabled, which breaks configurations that
+build the CPER decoder without ACPI.
 
-Return the entry to ghes_estatus_pool and balance the allocation counter
-when no slot is selected.
+Include asm/acpi.h directly so the dependency is explicit and the decoder
+also builds in ACPI-disabled configurations.
 
 Reported-by: sashiko-bot@kernel.org
-Link: https://sashiko.dev/#/message/20260617141000.8392A1F000E9%40smtp.kernel.org
+Link: https://sashiko.dev/#/patchset/20260708-topics-ahmtib01-ras_ffh_arm_internal_review-v7-0-8b3a85216cef%40arm.com?part=7
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/acpi/apei/ghes.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/firmware/efi/cper-x86.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index d4ddf3c79216..b38806d205ab 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -1233,6 +1233,10 @@ ghes_estatus_cache_add(struct acpi_hest_generic *generic,
- 		if (victim)
- 			call_rcu(&unrcu_pointer(victim)->rcu,
- 				 ghes_estatus_cache_rcu_free);
-+	} else {
-+		gen_pool_free(ghes_estatus_pool, (unsigned long)new_cache,
-+			      GHES_ESTATUS_CACHE_LEN(new_cache->estatus_len));
-+		atomic_dec(&ghes_estatus_cache_alloced);
- 	}
- }
+diff --git a/drivers/firmware/efi/cper-x86.c b/drivers/firmware/efi/cper-x86.c
+index 3949d7b5e808..aa9388284e65 100644
+--- a/drivers/firmware/efi/cper-x86.c
++++ b/drivers/firmware/efi/cper-x86.c
+@@ -3,6 +3,7 @@
  
+ #include <linux/cper.h>
+ #include <linux/acpi.h>
++#include <asm/acpi.h>
+ 
+ /*
+  * We don't need a "CPER_IA" prefix since these are all locally defined.
 
 -- 
 2.43.0
