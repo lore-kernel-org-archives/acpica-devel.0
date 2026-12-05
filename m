@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796464506;
-	b=ik8oc32S2yQ8vCgTHXNPy3ZExbwzlpcM97Bi5sijlx5ehWGr0XjVUPBZC6QAwoDIQvA1
-	 ac866vHvNNji9VZibknWNJCGehzRjEQGyDcq4CdqrAEZip5qKmNhH38mj+DtULeHRBXOj
-	 53xbnGKBVQ+duhQXikvBjgbe40ofwfFvIIP0BodCLaqRDFgItXhi83Rk+2IDa8W94mZgb
-	 PUeUnu4t9wshzyxfWHKaXDl8SAWp/oSZI06bkcfjuXjH7jDmeIjF8xJiEFXpYN6yPFCDz
-	 bcWskK/418SLjzkVkb/xONtV5iea5fq4xyNthPHwGwUbU2dYuWuH9sm3bS0M5dNdIww==
+	b=aUuw/xaRB0Vih3B25uJTIZ9tkw9ymRenBSf5tF+9mbt/nb+OEi7bKv9fo66BXrJbTuWf
+	 NEp5lq6dJtbYe/iYQ2Nq1ClKJct5kN/9TmJ+L38ldN0D+DsqwUaxLEMI5j9p8omD/SZi8
+	 EAewbC/U8tRNCnWBuruSB0N5xLOhZQ1UC5092yBxb3xTef/8y7p6FvAObvcyGhU7vk/fN
+	 ZlBMhLrcSJDqZ8j8FFsCWnpjaKEBqpHuF8FyJHFoZooxpRa/vvqAoZ1I8jX6bt8rCwMwW
+	 NUGnXZ28e8dohAfm1MDCpEQpbi0o99lZk20bULMHpv9it0Ju75YCKZI7075F0AalGRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796464506;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,59 +13,59 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=IR0FO3NFU8/Wd8eMTzy1HV/BWWxHvNm5/r3Q7rIajUY=;
-	b=TV4cDF4zbtOD9O/L/3BK4PKaMpIRAAL+taP091lbq6yx/IO7Rlg4t4vYP/U/k8gEC65e
-	 NPnhPg5AHh9g4rQcnnGX9kIu02mk3RHSaJgndevm15c+bGWbi4HydXkFnMx9rKHf8JS5f
-	 QEg27le/qpge/NuvAtUTm9cHO30ly5R9MMk9fW9KPil/UR8jdoPMpji02KrfqUDgOUZSs
-	 Xb0Y0myiMw+xfQ6P0bIp6gMyiSQqtQz5kzByUARuo/04EA/+wYaboWXZevidHarOsiak8
-	 lQoAaqyv965aiI5LRVgWZUJF+hmxdi7NBP9zPM7ggBlqMynMn7IJfmrDOTQTPYWirvg==
+	bh=yMVl9Odx0uzWqNTdItYb+3iDKxz9/sIONq9jc9zTnRk=;
+	b=xOsDn9AMobMz2IrKSrKvX/k1qgZRSVivjPItHodFNAvABhp8LdkK8K+zwdj6cKzFUGAQ
+	 hetARnEkpZK5rKKA47cOGj8MaL8wISF64HY4w6PwV+8hYxLn+1iGdfLKLql2ejK2GGb31
+	 GVHvvxY7LboqB2kKjfCFzw62NySZvoon3rlFVaLHOS56eVINr+d7c3rard/BRwHwF8kxj
+	 /n/oQOZX1NLVRiiC7zDVXzGaQd9QFCErLr57YrseX5tURfq4zMqjbR4Ne6Izlci/1KWeN
+	 /q1yHsKo2bwk913PdC790VPC/Y6sYRGEoGgQqZWiwYSZvGmddKrp1FJwprP6XCYdTKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sp2swiH7;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ohs1ji0S;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0232E606A322;
-	Sat,  5 Dec 2026 09:55:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0232E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D060606A334;
+	Sat,  5 Dec 2026 09:55:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D060606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sp2swiH7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ohs1ji0S
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796464507; x=1828000507;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=IR0FO3NFU8/Wd8eMTzy1HV/BWWxHvNm5/r3Q7rIajUY=;
-  b=Sp2swiH7jCfHNYCoUv2OD8c1unIrc/waS/oiyBzWONDoP2BdGTW11cUG
-   GFg7cf4qt41wVE9I4BgORRSe0IHqEG/AAfuxiwJk9dNE8oXshg10IiEAj
-   ddF40WzzpfNq4HsCQR85XcVTiWGrAFEUkkjLwAwkGu/UKSsG0Lh+FUfi5
-   BUp62WG61taPngQ+AMwSXnW0eZudjJNPuPED223uGeVLXUV8nUh0AzZKo
-   drLL1Tm8rVSweQ54xYWmRhNLikcT650ZRwBK7cWKxsGziSFPA7pAhOqQS
-   2KnnsK0BetJeMREFkHaatunSwT/PRupKgoPTvuU9gbpQrT80q+Dol6pYA
+  bh=yMVl9Odx0uzWqNTdItYb+3iDKxz9/sIONq9jc9zTnRk=;
+  b=Ohs1ji0SmD0pOPtvdXYo551xEOcNJiTzTtH5qPOmQTmANTRLC4jYZGLL
+   xIi7KgyAOlJnAuMtfw6oMD0hUZFDfXfLvHKVZxtNGDqf3PPv9UPOVlUHL
+   UarCG0T/6Mme4KlklOkKnuW+70gP9h6//cB4v3w6ExzMdQpMBr+iFoDtM
+   6JfvtwXo4NG5gHbVZbP0z2ZsBbWfgOHuCwydStY6rbmpch96aiNnXM+mc
+   YgMaOnAXmbAtHCXjbpqSUtTSJzl9b7HpqwUtetDbuogsbXTgq5Um22ZYG
+   CRitJ2Ql/biy65/Dd56GQoBROhHq9BPqAig6rZ+USu8++E4V7E2eMpujE
    Q==;
-X-CSE-ConnectionGUID: wmF4WNYAS2a/5h7ptQh37A==
-X-CSE-MsgGUID: zb6xvdYXQNmom/d6Iln2Aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5378797"
+X-CSE-ConnectionGUID: gr9VA9RuS7C+FYfOF2L/Kg==
+X-CSE-MsgGUID: Ft2vXYDlS9eXfUE08iVyLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5378812"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5378797"
+   d="scan'208";a="5378812"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
   by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:55:06 -0800
-X-CSE-ConnectionGUID: 7CuXEl+/TMOfHSLxd2CPuQ==
-X-CSE-MsgGUID: gyJONDBMQCmeN9NyJ84NgA==
+X-CSE-ConnectionGUID: oR6ArIqSSxOrcGNk3EKMVw==
+X-CSE-MsgGUID: yNoqapRdRdGXwqsIpxztgQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14700287"
+   d="scan'208";a="14700289"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by orviesa009.jf.intel.com with ESMTP; 05 Dec 2026 01:55:00 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZmTo-00000001m0z-2X6x;
+	id 1xZmTo-00000001m0x-2SEx;
 	Sat, 05 Dec 2026 09:54:56 +0000
-Date: Sat, 5 Dec 2026 17:54:47 +0800
+Date: Sat, 5 Dec 2026 17:54:46 +0800
 From: kernel test robot <lkp@intel.com>
 To: Ahmed Tiba <ahmed.tiba@arm.com>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -91,7 +91,7 @@ Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
 	acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org
 Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
-Message-ID: <20261204162703.D5ogdaSI-lkp@intel.com>
+Message-ID: <20261204145209.BnvJva7d-lkp@intel.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
@@ -116,40 +116,35 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Ahmed-Tiba/ACPI-APEI-GHES
 base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
 patch link:    https://lore.kernel.org/r/20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b%40arm.com
 patch subject: [PATCH v8 22/22] RAS: add firmware-first CPER provider
-config: riscv-randconfig-1000-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204162703.D5ogdaSI-lkp@intel.com/config)
-compiler: riscv64-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204162703.D5ogdaSI-lkp@intel.com/reproduce)
+config: nios2-randconfig-1000-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204145209.BnvJva7d-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204145209.BnvJva7d-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261204162703.D5ogdaSI-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204145209.BnvJva7d-lkp@intel.com/
 
-All error/warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   In file included from drivers/acpi/apei/ghes_cper.c:42:
-   include/acpi/acpi_io.h: In function 'acpi_os_ioremap':
->> include/acpi/acpi_io.h:13:15: error: implicit declaration of function 'ioremap_cache'; did you mean 'ioremap_uc'? [-Werror=implicit-function-declaration]
-      13 |        return ioremap_cache(phys, size);
-         |               ^~~~~~~~~~~~~
-         |               ioremap_uc
->> include/acpi/acpi_io.h:13:15: warning: returning 'int' from a function with return type 'void *' makes pointer from integer without a cast [-Wint-conversion]
-      13 |        return ioremap_cache(phys, size);
-         |               ^~~~~~~~~~~~~~~~~~~~~~~~~
-   cc1: some warnings being treated as errors
-
-
-vim +13 include/acpi/acpi_io.h
-
-652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24   8  
-652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24   9  #ifndef acpi_os_ioremap
-2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  10  static inline void __iomem *acpi_os_ioremap(acpi_physical_address phys,
-2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  11  					    acpi_size size)
-2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  12  {
-2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19 @13         return ioremap_cache(phys, size);
-2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  14  }
-652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24  15  #endif
-2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  16  
+   nios2-linux-ld: drivers/ras/cper-esource.o: in function `cper_esource_get_estatus_len':
+   cper-esource.c:(.text+0x1bc): undefined reference to `cper_estatus_check_header'
+>> cper-esource.c:(.text+0x1bc): relocation truncated to fit: R_NIOS2_CALL26 against `cper_estatus_check_header'
+   nios2-linux-ld: drivers/ras/cper-esource.o: in function `cper_esource_process':
+   cper-esource.c:(.text+0x344): undefined reference to `cper_estatus_check'
+>> cper-esource.c:(.text+0x344): relocation truncated to fit: R_NIOS2_CALL26 against `cper_estatus_check'
+>> nios2-linux-ld: cper-esource.c:(.text+0x37c): undefined reference to `ghes_severity'
+>> cper-esource.c:(.text+0x37c): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_severity'
+>> nios2-linux-ld: cper-esource.c:(.text+0x398): undefined reference to `__ghes_print_estatus'
+>> cper-esource.c:(.text+0x398): relocation truncated to fit: R_NIOS2_CALL26 against `__ghes_print_estatus'
+>> nios2-linux-ld: cper-esource.c:(.text+0x400): undefined reference to `ghes_estatus_cached'
+>> cper-esource.c:(.text+0x400): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_estatus_cached'
+>> nios2-linux-ld: cper-esource.c:(.text+0x414): undefined reference to `ghes_print_estatus'
+>> cper-esource.c:(.text+0x414): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_print_estatus'
+>> nios2-linux-ld: cper-esource.c:(.text+0x424): undefined reference to `ghes_estatus_cache_add'
+>> cper-esource.c:(.text+0x424): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_estatus_cache_add'
+>> nios2-linux-ld: cper-esource.c:(.text+0x43c): undefined reference to `ghes_cper_handle_status'
+>> cper-esource.c:(.text+0x43c): relocation truncated to fit: R_NIOS2_CALL26 against `ghes_cper_handle_status'
 
 -- 
 0-DAY CI Kernel Test Service
