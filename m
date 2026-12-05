@@ -1,75 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374959;
-	b=LTA84DLEQZGNp/t5vGfXkUecvK7fQ0PoTNnXDky3COneU8mtHfHxWDZctF2YdOVSibd8
-	 xl9o9Rvd1C3aP2c5PtMXOF3CckRl2QvwODNqqEF2IEiK9qczVh8n1bPPF0JyFnWul6J2f
-	 Agi8Wp1Wh9jae7RkPnXr1GpFmn8PABd178C6UEsq98q7PYEaBPe8QtV7qMcPtfJvVEHwn
-	 nUNv4LcWoPMP/ZyzRmIZSMfRILkXUCY1xV8U4B/N54l3gEguqMVNQT9q0UKDLTCnEXjUV
-	 pJDKv3iDKzkjgVv37FAes4v8jBGAa1rTXapp1oKa6tuYUd7AbGS2N5dm2V6k9EgV51A==
+	t=1796464506;
+	b=ik8oc32S2yQ8vCgTHXNPy3ZExbwzlpcM97Bi5sijlx5ehWGr0XjVUPBZC6QAwoDIQvA1
+	 ac866vHvNNji9VZibknWNJCGehzRjEQGyDcq4CdqrAEZip5qKmNhH38mj+DtULeHRBXOj
+	 53xbnGKBVQ+duhQXikvBjgbe40ofwfFvIIP0BodCLaqRDFgItXhi83Rk+2IDa8W94mZgb
+	 PUeUnu4t9wshzyxfWHKaXDl8SAWp/oSZI06bkcfjuXjH7jDmeIjF8xJiEFXpYN6yPFCDz
+	 bcWskK/418SLjzkVkb/xONtV5iea5fq4xyNthPHwGwUbU2dYuWuH9sm3bS0M5dNdIww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374959;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=LlQkuKKnnVBETduj0l5KlKXjKV9f7RdMedZipNK4CJM=;
-	b=cUiRwI0pI/iIVbXGYHocTY9TyqmwYNwuP7jqWqy3+dbJp5UDWYEnQB9R423tAwlYJoIp
-	 hgOTcat3EnR21vWn+e4yK80jTP5VrGGGfDxoljxAuO4NGq0y01WfhxLcK5/RSVDubKfDT
-	 sYe9Cd4Bz0T8DkneP59MdDd5BGGkUT7md6TfvL6DSV4KkZ00Hr3xTzDnEyjGCvM7ticGq
-	 S7/BanEECvAeaQlB2qJXizNby4/J7mqxVPSPSaIOheSwPP0mE2HjqRn7FK7ocyUNJX9kz
-	 7VBsqsA7urlxu0lyq4qRWiWwkMJ9oUviZ/0KIfZEq+Bq4BvnA8UoMfcUEMkYtdgTIkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464506;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IR0FO3NFU8/Wd8eMTzy1HV/BWWxHvNm5/r3Q7rIajUY=;
+	b=TV4cDF4zbtOD9O/L/3BK4PKaMpIRAAL+taP091lbq6yx/IO7Rlg4t4vYP/U/k8gEC65e
+	 NPnhPg5AHh9g4rQcnnGX9kIu02mk3RHSaJgndevm15c+bGWbi4HydXkFnMx9rKHf8JS5f
+	 QEg27le/qpge/NuvAtUTm9cHO30ly5R9MMk9fW9KPil/UR8jdoPMpji02KrfqUDgOUZSs
+	 Xb0Y0myiMw+xfQ6P0bIp6gMyiSQqtQz5kzByUARuo/04EA/+wYaboWXZevidHarOsiak8
+	 lQoAaqyv965aiI5LRVgWZUJF+hmxdi7NBP9zPM7ggBlqMynMn7IJfmrDOTQTPYWirvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vnNdbfAL;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sp2swiH7;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539D2606A322
-	for <acpica-devel@lists.linux.dev>; Fri,  4 Dec 2026 09:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 539D2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0232E606A322;
+	Sat,  5 Dec 2026 09:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0232E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vnNdbfAL
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 8A9784E41883;
-	Fri,  4 Dec 2026 09:02:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 592CE603C4;
-	Fri,  4 Dec 2026 09:02:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 435F911EA187F;
-	Fri, 04 Dec 2026 10:02:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796374955; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=LlQkuKKnnVBETduj0l5KlKXjKV9f7RdMedZipNK4CJM=;
-	b=vnNdbfALGetLyKDB5IDknxa3TBA5pGVE/4lMpBCnsEgN4L/lYDExY07D2SSEUr8MtZ9vYg
-	496w9tU6QpXaPFITfN/WvGK/oHVRUfbegbxCCXU3cRmTSZc/F6sJe5JoyPiUvf2DQj4Ip6
-	7fKbkiwRNvKGcVT/xYNlTtQw04KMWsAE9MgodP54ge7b0R6UmfjeS8y0S7UDYh/IaOvoZG
-	nO5w7QuTDoWYnHIiqfTXsNNKMFNzhTufRd8VSEA2/kFYPR9e72lk5Oy42YlrPdsrpHjU96
-	dRosFR3kyErkYeBjEcXld1RbqVt1g7zhg0R01qGJI/EZBXb99pjHxQIklaz6Nw==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	gregory.clement@bootlin.com,
-	maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v9 2/2] clk: Search clocks of ACPI device with its companion device
-Date: Fri,  4 Dec 2026 10:02:10 +0100
-Message-ID: <20261204090210.8950-2-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204090210.8950-1-paul.cercueil@bootlin.com>
-References: <20261204090210.8950-1-paul.cercueil@bootlin.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sp2swiH7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796464507; x=1828000507;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IR0FO3NFU8/Wd8eMTzy1HV/BWWxHvNm5/r3Q7rIajUY=;
+  b=Sp2swiH7jCfHNYCoUv2OD8c1unIrc/waS/oiyBzWONDoP2BdGTW11cUG
+   GFg7cf4qt41wVE9I4BgORRSe0IHqEG/AAfuxiwJk9dNE8oXshg10IiEAj
+   ddF40WzzpfNq4HsCQR85XcVTiWGrAFEUkkjLwAwkGu/UKSsG0Lh+FUfi5
+   BUp62WG61taPngQ+AMwSXnW0eZudjJNPuPED223uGeVLXUV8nUh0AzZKo
+   drLL1Tm8rVSweQ54xYWmRhNLikcT650ZRwBK7cWKxsGziSFPA7pAhOqQS
+   2KnnsK0BetJeMREFkHaatunSwT/PRupKgoPTvuU9gbpQrT80q+Dol6pYA
+   Q==;
+X-CSE-ConnectionGUID: wmF4WNYAS2a/5h7ptQh37A==
+X-CSE-MsgGUID: zb6xvdYXQNmom/d6Iln2Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5378797"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5378797"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:55:06 -0800
+X-CSE-ConnectionGUID: 7CuXEl+/TMOfHSLxd2CPuQ==
+X-CSE-MsgGUID: gyJONDBMQCmeN9NyJ84NgA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14700287"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 05 Dec 2026 01:55:00 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZmTo-00000001m0z-2X6x;
+	Sat, 05 Dec 2026 09:54:56 +0000
+Date: Sat, 5 Dec 2026 17:54:47 +0800
+From: kernel test robot <lkp@intel.com>
+To: Ahmed Tiba <ahmed.tiba@arm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>,
+	Saket Dumbre <saket.dumbre@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Bjorn Helgaas <helgaas@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Message-ID: <20261204162703.D5ogdaSI-lkp@intel.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -79,86 +102,55 @@ List-Unsubscribe: <mailto:acpica-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:acpica-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 
-If the device passed as argument to clk_get() has a companion ACPI
-device, use it to search the clocks, if we can't find the clock using
-the regular path.
+Hi Ahmed,
 
-The argument for this, is that ACPI clocks are registered to clkdev
-using the companion ACPI device's name, before the regular device object
-is created.
+kernel test robot noticed the following build errors:
 
-Note that a wildcard clkdev entry with dev_id == NULL shadowing a clock
-registered for the ACPI companion device is not really a concern: those
-clocks are named "acpi-clkX" so if it happens it would be on purpose.
+[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+url:    https://github.com/intel-lab-lkp/linux/commits/Ahmed-Tiba/ACPI-APEI-GHES-wait-for-RCU-readers-before-unmapping/20261203-134006
+base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+patch link:    https://lore.kernel.org/r/20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b%40arm.com
+patch subject: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+config: riscv-randconfig-1000-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204162703.D5ogdaSI-lkp@intel.com/config)
+compiler: riscv64-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204162703.D5ogdaSI-lkp@intel.com/reproduce)
 
-v9:
-- Search for the ACPI clock *before* the regular path. As we now search
-  the clock with the ACPI companion device only if its name differs, we
-  won't be shadowing an entry with the same con_id provided elsewhere.
-  This makes sure that we respect the precedence of an entry's dev_id
-  over con_id.
-- Only use the ACPI companion's name to find the hw_clk, then create
-  the clock using the regular device name.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204162703.D5ogdaSI-lkp@intel.com/
 
-v8: Reword commit message
+All error/warnings (new ones prefixed by >>):
 
-v7:
-- Search for the ACPI clock after the regular path.
-- Do not recurse with the ACPI device, as we want to create the clk with
-  the regular device and not the ACPI companion device.
-- Only search clocks with the ACPI companion device if its name differs
-  from the main device
+   In file included from drivers/acpi/apei/ghes_cper.c:42:
+   include/acpi/acpi_io.h: In function 'acpi_os_ioremap':
+>> include/acpi/acpi_io.h:13:15: error: implicit declaration of function 'ioremap_cache'; did you mean 'ioremap_uc'? [-Werror=implicit-function-declaration]
+      13 |        return ioremap_cache(phys, size);
+         |               ^~~~~~~~~~~~~
+         |               ioremap_uc
+>> include/acpi/acpi_io.h:13:15: warning: returning 'int' from a function with return type 'void *' makes pointer from integer without a cast [-Wint-conversion]
+      13 |        return ioremap_cache(phys, size);
+         |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+   cc1: some warnings being treated as errors
 
-v6: New patch
----
- drivers/clk/clkdev.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index 919fc680ae4d..23cf7396db72 100644
---- a/drivers/clk/clkdev.c
-+++ b/drivers/clk/clkdev.c
-@@ -6,6 +6,7 @@
-  *
-  * Helper for the clk API to assist looking up a struct clk.
-  */
-+#include <linux/acpi.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/device.h>
-@@ -100,6 +101,8 @@ EXPORT_SYMBOL(clk_get_sys);
- struct clk *clk_get(struct device *dev, const char *con_id)
- {
- 	const char *dev_id = dev ? dev_name(dev) : NULL;
-+	struct acpi_device *adev;
-+	const char *acpi_dev_id;
- 	struct clk_hw *hw;
- 
- 	if (dev && dev->of_node) {
-@@ -108,6 +111,17 @@ struct clk *clk_get(struct device *dev, const char *con_id)
- 			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
- 	}
- 
-+	if (dev && has_acpi_companion(dev)) {
-+		adev = ACPI_COMPANION(dev);
-+		acpi_dev_id = acpi_dev_name(adev);
-+
-+		if (strcmp(dev_id, acpi_dev_id)) {
-+			hw = clk_find_hw(acpi_dev_id, con_id);
-+			if (!IS_ERR(hw))
-+				return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
-+		}
-+	}
-+
- 	return __clk_get_sys(dev, dev_id, con_id);
- }
- EXPORT_SYMBOL(clk_get);
+vim +13 include/acpi/acpi_io.h
+
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24   8  
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24   9  #ifndef acpi_os_ioremap
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  10  static inline void __iomem *acpi_os_ioremap(acpi_physical_address phys,
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  11  					    acpi_size size)
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  12  {
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19 @13         return ioremap_cache(phys, size);
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  14  }
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24  15  #endif
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  16  
+
 -- 
-2.47.3
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
