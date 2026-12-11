@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911549;
-	b=qtoMdQbOGm6dq0tLaa+4miTx86NHLJbpUCLHXAFX4H4zU8Fi6jNFM2LcFx9wSDE1/Q+2
-	 Hl8LxWO29mknWNhSEMmd4zH30aj9glKQV+T8bIsUwbegUF+F/7xeU5hbk5DM7RAQVoSj+
-	 0axo9z13/2u8JWQi9Qsh37E78qjs0nC1TmMX1P4Ny4v6W9Sg5z7PFx9mLiZG+bQCfdz26
-	 CJ+PqCKeMEKhcCFuhcrT54zqZFFNC5qMMf/TLB/2VSx/SrDhEeyYTEn8vXeSPGpGwIbev
-	 uZilffBF5WlY15V4fYCkBHr4f5a5A93U3/V2J4WzITw26kcPlo2g1bO/gCIEf+iq0Cw==
+	t=1796992007;
+	b=kU4Eu//5KYxmYKij+vXOPkzjtU9V3zgtfJSS7hyCHoBtmEa1GyLSLAOXNNDjpLecnv1/
+	 ti4IflzzTALEquoVfYIG6aLTiOAN+MbQkx3+qRjYiuSODKHMxmIJhMA0QOfR0KFIR8gMA
+	 qfiQ8h0J73twwfJ3CVN5VrnTpM8/Yn/CWxuHTI7XRI489MvwvCKhoUgyToQ4Nvxitfw+Y
+	 MtYtNxLZV+n0DoKKHOWX06FZ1ljzh5rNTUSV6hFcED6oP//lMIF9qi1P4bp419+IHolj4
+	 /rvuF3PpCMRrxy+gdyWWQI2KHHbSSfJMXxlmTqtmEKJj+BBABJj8P4iFw9D+uzokz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992007;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=KDK/bcCDI5YqSL6M7wFXKcjKnfvcop/yZ/V42QSS7pU=;
-	b=z6YRGcAcnyBSyJuvNf+76fFuh6Z9ZiwP6H5bAFO61BQTX1KTF/1Lug9EXJP2QUJfbOUM
-	 L1eMIaLGIucRH/qhJHokTB3/a8e4iLjYOyiFaw+NMzGVx9pK0q+jc1rk5BYxp/YS3F/eB
-	 zVOsHqhIndibWj4ncoBHfasqqWZCeV27mhWJIK5aaAgDxVezcCiXLq3XjglWaRmEkGagt
-	 ByTICTjjne6i5L32xC/Sl4vCawyJGv6tBJOcNzT/eoMR7oYk2y0YLvM30Gh7GEeO9ooaY
-	 66zwbu29BzL2hgh+MQsCbJGrdqmsN0oyhWw83mEp9J+rikffWvjmvlyOj3BQk2euoiQ==
+	bh=oxoNF5ukyLf+98BiwIOM2HjsFJtg6V8rS/wfHAqwYdI=;
+	b=CS5jVCSsDGLr62lDcaEK1le1XrMCgXlOVfEhCjUbCgU56RONih0jLz8JShldOSZDRpkm
+	 euQi23s5G3eGndhh34Z+oZ9ignlg0NPTYOpBqkFKtWxs8c0vdi8DPYUiHQQQ8LsuHER7S
+	 MrD+67D5bdAcBd6yO3GAAxjHMdXtRK20BNx6RS+GVot66M5vtKreQkCtt+7S4M9vNXbux
+	 tpZjVuKmCcD6tVDtCW7N5haBiEOBRxeNM9UVoKMOjQ1IRAQYNe1XCZaQ789Qm3j9HGUOR
+	 tSfhlgUANvTuo6phJ3Uvo6iKTyG/g2w93FCmCOVlBDv4hnnkhe2MVVIEnPfdIWA8Cuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rV3iNCfi;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y8fsVeaF;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841E2606A68F
-	for <acpica-devel@lists.linux.dev>; Thu, 10 Dec 2026 14:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 841E2606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8833606A31D
+	for <acpica-devel@lists.linux.dev>; Fri, 11 Dec 2026 12:26:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8833606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rV3iNCfi
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y8fsVeaF
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 67CEEC08CBF;
-	Thu, 10 Dec 2026 14:06:01 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E0AAB4E41968;
+	Fri, 11 Dec 2026 12:26:44 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5C006604ED;
-	Thu, 10 Dec 2026 14:05:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EDACC11ED125E;
-	Thu, 10 Dec 2026 15:05:37 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AE6E160223;
+	Fri, 11 Dec 2026 12:26:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6D02311ED0066;
+	Fri, 11 Dec 2026 13:26:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796911540; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=KDK/bcCDI5YqSL6M7wFXKcjKnfvcop/yZ/V42QSS7pU=;
-	b=rV3iNCfiqUiXT82fEZFF2CTOKZUH2aoPh1mLzkOwv9QK9AwugEe79TpZMparcfaW4zYWMb
-	WIZfiNDJX4OVIADXPJPR6ydMbp4Gkf70eeq/PVH59oFSzkwk9y13RXKtcVsaV8Ko6Vv+34
-	oGh2XmgFWkNTz/Ez6A0gNBfXI31xwDm4OteONiDQBKRrZpeTclOUYDEiaAM+Kwqj7GDThK
-	gzLIiJNc+dBoYYjfIhxt32kh/iHweQudELZexWe5WMtMBjwW7WWz40r7Cv5DUPVCIWUzye
-	qaJe42ptCUMy3O0+HrHU/oQmfb0WPgUp5vsPuUs14+DRIxH1F/KkondfsuGJ1A==
+	t=1796991999; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=oxoNF5ukyLf+98BiwIOM2HjsFJtg6V8rS/wfHAqwYdI=;
+	b=y8fsVeaFd7V7kuk9H8HHDv/JqgW14dLSnVUys4k5Q7lTWcSDrb7DL9/80wEBhHgfqDBrwz
+	PC/Jv1+uzwRctd+aJq2e+QCosZlD8mrXVU/S6OyfKUDKCbLGtMJArP1m/HH/WWS7kB8DZT
+	+2/YYvpAflp6hJHVv8AK6syjLZ5KhDZfP8zNSO/E2SR5uNdH+ZVWGMvwwevyFsq9o79nJZ
+	1PjADAw4QTxK6cfKyVSaTx1SwJ6W5mG2pAgxb/nnA5uMST49UjuUS+EyNa3KBC/pqfMpNO
+	0XaOyNtC6eCvAF7reYSiontXND5W11AjIPXvfjU/NnGBoc767ts51QBHFSCyhg==
 From: Paul Cercueil <paul.cercueil@bootlin.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>,
 	Len Brown <lenb@kernel.org>,
@@ -68,12 +67,10 @@ Cc: linux-acpi@vger.kernel.org,
 	maxime.chevallier@bootlin.com,
 	thomas.richard@bootlin.com,
 	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v10 4/4] clk: Search clocks of ACPI device with its companion device
-Date: Thu, 10 Dec 2026 15:04:56 +0100
-Message-ID: <20261210140456.147872-5-paul.cercueil@bootlin.com>
+Subject: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
+Date: Fri, 11 Dec 2026 13:26:16 +0100
+Message-ID: <20261211122620.106367-1-paul.cercueil@bootlin.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210140456.147872-1-paul.cercueil@bootlin.com>
-References: <20261210140456.147872-1-paul.cercueil@bootlin.com>
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -86,99 +83,45 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-If the device passed as argument to clk_get() has a companion ACPI
-device, use it to search the clocks, if we can't find the clock using
-the regular path.
+Hi,
 
-The argument for this, is that ACPI clocks are registered to clkdev
-using the companion ACPI device's name, before the regular device object
-is created.
+Here's the v11 of my patchset that adds partial support for ACPI 6.5
+clock resources.
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+It addresses comments from the never-happy Sashiko.
 
-v10:
-- Move code to clk_find_hw_dev() and pass the alt_dev_id to clk_find().
-- Prevent ACPI clock #0 being returned when requesting the other ACPI
-  clocks.
+The two parts (clk and ACPI) are needed for client code to just
+clk_get() the ACPI clocks, but there is no dependency between the two,
+which means that they can go through different trees if you think it's
+better this way.
 
-v9:
-- Search for the ACPI clock *before* the regular path. As we now search
-  the clock with the ACPI companion device only if its name differs, we
-  won't be shadowing an entry with the same con_id provided elsewhere.
-  This makes sure that we respect the precedence of an entry's dev_id
-  over con_id.
-- Only use the ACPI companion's name to find the hw_clk, then create
-  the clock using the regular device name.
+Changelog in v11:
 
-v8: Reword commit message
+[2/4]:
+  Instead of adding a new helper clk_find_hw_dev(), reuse
+  clk_find_hw() and pass it a new parameter.
 
-v7:
-- Search for the ACPI clock after the regular path.
-- Do not recurse with the ACPI device, as we want to create the clk with
-  the regular device and not the ACPI companion device.
-- Only search clocks with the ACPI companion device if its name differs
-  from the main device
+[4/4]:
+  Reword commit message
 
-v6: New patch
----
- drivers/clk/clkdev.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+Cheers,
+-Paul
 
-diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index edb0deb07107..7d6c1cfea03f 100644
---- a/drivers/clk/clkdev.c
-+++ b/drivers/clk/clkdev.c
-@@ -6,6 +6,7 @@
-  *
-  * Helper for the clk API to assist looking up a struct clk.
-  */
-+#include <linux/acpi.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/device.h>
-@@ -37,6 +38,7 @@ static DEFINE_MUTEX(clocks_mutex);
- static struct clk_lookup *clk_find(const char *dev_id, const char *alt_dev_id,
- 				   const char *con_id)
- {
-+	bool acpi_clock = con_id && strstarts(con_id, "acpi-clk");
- 	struct clk_lookup *p, *cl = NULL;
- 	int match, best_found = 0, best_possible = 0;
- 
-@@ -63,6 +65,12 @@ static struct clk_lookup *clk_find(const char *dev_id, const char *alt_dev_id,
- 			if (!con_id || strcmp(p->con_id, con_id))
- 				continue;
- 			match += 2;
-+		} else if (acpi_clock) {
-+			/*
-+			 * ACPI clock #0 always use a wildcard con_id, avoid
-+			 * returning it when requesting the other ACPI clocks.
-+			 */
-+			continue;
- 		}
- 
- 		if (match > best_found) {
-@@ -78,11 +86,18 @@ static struct clk_lookup *clk_find(const char *dev_id, const char *alt_dev_id,
- 
- struct clk_hw *clk_find_hw_dev(struct device *dev, const char *dev_id, const char *con_id)
- {
--	struct clk_lookup *cl;
- 	struct clk_hw *hw = ERR_PTR(-ENOENT);
-+	const char *alt_dev_id = NULL;
-+	struct clk_lookup *cl;
-+
-+	if (dev && has_acpi_companion(dev)) {
-+		alt_dev_id = acpi_dev_name(ACPI_COMPANION(dev));
-+		if (!strcmp(dev_id, alt_dev_id))
-+			alt_dev_id = NULL;
-+	}
- 
- 	mutex_lock(&clocks_mutex);
--	cl = clk_find(dev_id, NULL, con_id);
-+	cl = clk_find(dev_id, alt_dev_id, con_id);
- 	if (cl)
- 		hw = cl->clk_hw;
- 	mutex_unlock(&clocks_mutex);
+Paul Cercueil (4):
+  ACPI: Add basic support for ACPI 6.5 fixed clock resources
+  clk: Pass struct device to clk_find_hw()
+  clk: Update clk_find() to support an alt device name
+  clk: Search clocks of ACPI device with its companion device
+
+ drivers/acpi/internal.h |   3 +
+ drivers/acpi/resource.c | 157 ++++++++++++++++++++++++++++++++++++++++
+ drivers/acpi/scan.c     |   6 ++
+ drivers/clk/clk.c       |   2 +-
+ drivers/clk/clk.h       |   3 +-
+ drivers/clk/clkdev.c    |  48 ++++++++----
+ include/acpi/acpi_bus.h |   1 +
+ 7 files changed, 205 insertions(+), 15 deletions(-)
+
 -- 
 2.47.3
 
