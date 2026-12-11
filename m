@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992007;
-	b=kU4Eu//5KYxmYKij+vXOPkzjtU9V3zgtfJSS7hyCHoBtmEa1GyLSLAOXNNDjpLecnv1/
-	 ti4IflzzTALEquoVfYIG6aLTiOAN+MbQkx3+qRjYiuSODKHMxmIJhMA0QOfR0KFIR8gMA
-	 qfiQ8h0J73twwfJ3CVN5VrnTpM8/Yn/CWxuHTI7XRI489MvwvCKhoUgyToQ4Nvxitfw+Y
-	 MtYtNxLZV+n0DoKKHOWX06FZ1ljzh5rNTUSV6hFcED6oP//lMIF9qi1P4bp419+IHolj4
-	 /rvuF3PpCMRrxy+gdyWWQI2KHHbSSfJMXxlmTqtmEKJj+BBABJj8P4iFw9D+uzokz9Q==
+	t=1796992017;
+	b=1kgpXDhNdpREMmHdBsALkv48Og/GvmG54UfDxizqddyRt6RRuhu6h1Vra0cufAZKXZBg
+	 0m6RWGTJhMlrahnixGjhLgP+opjVpTt+Qu3Cb/LWs/prsb8nlCSJCtIE+SM60qBd7xHj/
+	 iGgiZ+QAz8kSMKv4YcO80oGnHi6slqfWdjtuhP5PvrYkunz6F/W4EIr5FPsUyMbXKx29y
+	 GK6/N1HBXPHssAFMUzd9O8ey4ru2WYZ42RWat3v+xxXAqe5yqKPoUi94Cnf+NGeAygvIG
+	 ifvH9CiEY8FrhOLsACOiSHVFgWEPhgAMog9FcQpevjlMWNRFOWd79NaescGLd8AWoCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992017;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=oxoNF5ukyLf+98BiwIOM2HjsFJtg6V8rS/wfHAqwYdI=;
-	b=CS5jVCSsDGLr62lDcaEK1le1XrMCgXlOVfEhCjUbCgU56RONih0jLz8JShldOSZDRpkm
-	 euQi23s5G3eGndhh34Z+oZ9ignlg0NPTYOpBqkFKtWxs8c0vdi8DPYUiHQQQ8LsuHER7S
-	 MrD+67D5bdAcBd6yO3GAAxjHMdXtRK20BNx6RS+GVot66M5vtKreQkCtt+7S4M9vNXbux
-	 tpZjVuKmCcD6tVDtCW7N5haBiEOBRxeNM9UVoKMOjQ1IRAQYNe1XCZaQ789Qm3j9HGUOR
-	 tSfhlgUANvTuo6phJ3Uvo6iKTyG/g2w93FCmCOVlBDv4hnnkhe2MVVIEnPfdIWA8Cuw==
+	bh=+/PWfwwizPR/gXcggrQtxvDDqAkl+WmN6UvCz3zKyjg=;
+	b=ClRa35cfDR3bEjbEHxTYrFSCHsyZtcj3bm58r9b2j7Qk+AJFHDfM71FUquUYvia3B6l3
+	 pY1XU+h//lVHZ+NooQEFrtf2VmGARbqwPX3XIyZuJsSrli/iaJypLhWUu8OI+Vhcy/rDQ
+	 HCWicdPBcpDJx17bYBcVqp4dfJzr342yVM4aBVpDEzkr7/nUCxpNWNazAP0WYFRG0p2FV
+	 umwET+ayYxN36kQrhEyagxPYwE3Z5lHg6jrG8AQi9/PA7dM//+cIaHhnCskizLQfNsBeG
+	 d4CJQ0fy/zcKGW41QNkWKB9OYBBBxSC7kCPBOZ8yGi322dY7X+8RNuKLaUoKKu3Zr1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y8fsVeaF;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rpVvDHoB;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8833606A31D
-	for <acpica-devel@lists.linux.dev>; Fri, 11 Dec 2026 12:26:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8833606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416D8606A329
+	for <acpica-devel@lists.linux.dev>; Fri, 11 Dec 2026 12:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 416D8606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y8fsVeaF
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rpVvDHoB
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E0AAB4E41968;
-	Fri, 11 Dec 2026 12:26:44 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id F23BB1A1A4D;
+	Fri, 11 Dec 2026 12:26:55 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AE6E160223;
-	Fri, 11 Dec 2026 12:26:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6D02311ED0066;
-	Fri, 11 Dec 2026 13:26:30 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C6A2C60223;
+	Fri, 11 Dec 2026 12:26:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0B2F911ED00A9;
+	Fri, 11 Dec 2026 13:26:43 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796991999; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=oxoNF5ukyLf+98BiwIOM2HjsFJtg6V8rS/wfHAqwYdI=;
-	b=y8fsVeaFd7V7kuk9H8HHDv/JqgW14dLSnVUys4k5Q7lTWcSDrb7DL9/80wEBhHgfqDBrwz
-	PC/Jv1+uzwRctd+aJq2e+QCosZlD8mrXVU/S6OyfKUDKCbLGtMJArP1m/HH/WWS7kB8DZT
-	+2/YYvpAflp6hJHVv8AK6syjLZ5KhDZfP8zNSO/E2SR5uNdH+ZVWGMvwwevyFsq9o79nJZ
-	1PjADAw4QTxK6cfKyVSaTx1SwJ6W5mG2pAgxb/nnA5uMST49UjuUS+EyNa3KBC/pqfMpNO
-	0XaOyNtC6eCvAF7reYSiontXND5W11AjIPXvfjU/NnGBoc767ts51QBHFSCyhg==
+	t=1796992010; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=+/PWfwwizPR/gXcggrQtxvDDqAkl+WmN6UvCz3zKyjg=;
+	b=rpVvDHoBc4Hmceq9fD7TLR6izO+1Ph7KibmUxWSynAYfOmz3qsn8wjEAju/t6uLrmegZ/w
+	lmt4Dc6zoQ47bNAsJ20+zY23wkPUrECl3rS0B+NgAl9iX8g26a3n1S15+UQxtjPPfS3cu/
+	3tcvwOZvHfctbUfHTalEmUKggZ+IjVFN2T4k2WLDpz6RMcTOG3yKaRahLD4KA/rUZZZzcZ
+	wlb0nrNsfdbav9S66E27A0XFZ0g2xTz3XXyonOEA2g8NlMlqnWhKyzXgPDewnGzV7lB65c
+	eNwXERJIT9BvTDUeN+2URtzzaLbQb0ErVJHCWrr//Shw1ttVmRRG9k+8tTCxBg==
 From: Paul Cercueil <paul.cercueil@bootlin.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>,
 	Len Brown <lenb@kernel.org>,
@@ -67,10 +68,12 @@ Cc: linux-acpi@vger.kernel.org,
 	maxime.chevallier@bootlin.com,
 	thomas.richard@bootlin.com,
 	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
-Date: Fri, 11 Dec 2026 13:26:16 +0100
-Message-ID: <20261211122620.106367-1-paul.cercueil@bootlin.com>
+Subject: [PATCH v11 1/4] ACPI: Add basic support for ACPI 6.5 fixed clock resources
+Date: Fri, 11 Dec 2026 13:26:17 +0100
+Message-ID: <20261211122620.106367-2-paul.cercueil@bootlin.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261211122620.106367-1-paul.cercueil@bootlin.com>
+References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -83,45 +86,326 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+ACPI 6.5 introduced a clock input resource descriptor, which allows to
+specify in the ACPI tables what clocks are connected to a given device.
 
-Here's the v11 of my patchset that adds partial support for ACPI 6.5
-clock resources.
+This patch adds support for the most basic clock resource, which is the
+one that represents a fixed clock without any external provider.
+The new code will then create a clk_hw for each fixed clock resource,
+which is then made available to the device drivers, that can obtain it
+through a regular call to clk_get(dev, NULL) for the first clock, or
+clk_get(dev, "acpi-clkX") for the other ones (where X starts at 1 for
+the 2nd clock).
 
-It addresses comments from the never-happy Sashiko.
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
 
-The two parts (clk and ACPI) are needed for client code to just
-clk_get() the ACPI clocks, but there is no dependency between the two,
-which means that they can go through different trees if you think it's
-better this way.
+v11: No change
 
-Changelog in v11:
+v10:
+- Fix deadlock occuring on the error path of acpi_dev_init_clocks()
+- Move the list_empty() check inside acpi_dev_init_clocks(), now
+  protected by the mutex
+- Fix comment clk_get(NULL) -> clk_get(dev, NULL)
 
-[2/4]:
-  Instead of adding a new helper clk_find_hw_dev(), reuse
-  clk_find_hw() and pass it a new parameter.
+v9:
+- Ignore fixed clocks referencing an external provider
+- Ignore clocks whose rate overflow a 'unsigned long'
+- Remove clocks before the call to acpi_device_cleanup()
+- Move function prototypes to drivers/acpi/internal.h
+- Init clk_list in acpi_init_device_object()
+- Serialize acpi_dev_{init,remove}_clocks() with a mutex to avoid
+  concurrent init/tear-down
 
-[4/4]:
-  Reword commit message
+v8: No change
 
-Cheers,
--Paul
+v7:
+- Prevent clocks from being added twice, by only calling
+  acpi_dev_init_clocks() if the clock list is empty.
 
-Paul Cercueil (4):
-  ACPI: Add basic support for ACPI 6.5 fixed clock resources
-  clk: Pass struct device to clk_find_hw()
-  clk: Update clk_find() to support an alt device name
-  clk: Search clocks of ACPI device with its companion device
+v6:
+- Return -EFAULT instead of -EINVAL on bad firmware data
+- Invert condition "res->type != ACPI_RESOURCE_TYPE_CLOCK_INPUT"
+- Rename acpi_platform_init_clocks() to acpi_dev_init_clocks(), and move
+  it to drivers/acpi/resource.c
+- Make sure clock index is incremented even for non-fixed clocks
+- Use non-devm variants of the clk/clkdev APIs
+- Keep a list of the acpi_device's clk/clkdev data so that they can be
+  unregistered on device removal
+- acpi_dev_init_clocks() is now called from acpi_bus_attach()
+- Add function acpi_dev_remove_clocks() to unregister the ACPI clocks,
+  called on ACPI device removal
+- Add documentation for these two functions
+- Use acpi_handle_info() instead of dev_warn()
 
+v5: Register fixed clock as "<ACPI_ID>-clkX" because we need a
+    system-wide identifier there, and we don't have the 16-characters
+    limit.
+    Register the first clock to clkdev without a name, so that
+    clk_get(NULL) will obtain it.
+    Register every other clock for that ACPI device with a "acpi-clkX"
+    name.
+
+v4: Change clock names to "acpi-clkX", because ACPI devices names can be
+    up to 17 characters long, and our clock name must be 16 characters
+    max.
+
+v3: No change
+
+v2:
+- Use the calculated clock name in devm_clk_hw_register_fixed_rate()
+  instead of the device name
+- Make sure clkres->scale is <= 2. The field is 2 bits but the value
+  clkres->scale == 3 is not defined in the spec.
+- Compute the fraction numerator using 64-bit math, to make sure it
+  won't overflow on 32-bit systems.
+- Initialize clocks only when the device_type matches
+  ACPI_BUS_TYPE_DEVICE.
+- Use a shorter name for clocks as the hard limit is 16 characters
+  including the terminator.
+---
  drivers/acpi/internal.h |   3 +
  drivers/acpi/resource.c | 157 ++++++++++++++++++++++++++++++++++++++++
  drivers/acpi/scan.c     |   6 ++
- drivers/clk/clk.c       |   2 +-
- drivers/clk/clk.h       |   3 +-
- drivers/clk/clkdev.c    |  48 ++++++++----
  include/acpi/acpi_bus.h |   1 +
- 7 files changed, 205 insertions(+), 15 deletions(-)
+ 4 files changed, 167 insertions(+)
 
+diff --git a/drivers/acpi/internal.h b/drivers/acpi/internal.h
+index 472c383eaaec..106e640c3e04 100644
+--- a/drivers/acpi/internal.h
++++ b/drivers/acpi/internal.h
+@@ -129,6 +129,9 @@ bool acpi_device_is_first_physical_node(struct acpi_device *adev,
+ 					const struct device *dev);
+ int acpi_bus_register_early_device(int type);
+ 
++int acpi_dev_init_clocks(struct acpi_device *adev);
++void acpi_dev_remove_clocks(struct acpi_device *adev);
++
+ /* --------------------------------------------------------------------------
+                      Device Matching and Notification
+    -------------------------------------------------------------------------- */
+diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
+index 56df4599d360..bf2463a4cd5b 100644
+--- a/drivers/acpi/resource.c
++++ b/drivers/acpi/resource.c
+@@ -11,13 +11,34 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include <linux/clk-provider.h>
++#include <linux/clkdev.h>
+ #include <linux/device.h>
+ #include <linux/export.h>
+ #include <linux/ioport.h>
++#include <linux/kconfig.h>
++#include <linux/list.h>
++#include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/irq.h>
+ #include <linux/dmi.h>
+ #include <linux/string_choices.h>
++#include <linux/units.h>
++
++#include "internal.h"
++
++struct acpi_clk_data {
++	struct acpi_device *adev;
++	unsigned int idx;
++};
++
++struct acpi_clk {
++	struct list_head list;
++	struct clk_lookup *lookup;
++	struct clk_hw *clk;
++};
++
++static DEFINE_MUTEX(acpi_clk_mutex);
+ 
+ #ifdef CONFIG_X86
+ #define valid_IRQ(i) (((i) != 0) && ((i) != 2))
+@@ -1172,3 +1193,139 @@ struct acpi_device *acpi_resource_consumer(struct resource *res)
+ 	acpi_get_devices(NULL, acpi_res_consumer_cb, res, (void **) &consumer);
+ 	return consumer;
+ }
++
++static int acpi_add_fixed_clock(struct acpi_resource *res, void *d)
++{
++	static const unsigned long clk_scale[] = { 1, HZ_PER_KHZ, HZ_PER_MHZ };
++	struct acpi_resource_clock_input *clkres;
++	struct acpi_clk_data *data = d;
++	struct acpi_device *adev = data->adev;
++	struct device *dev = &adev->dev;
++	struct clk_lookup *lookup;
++	const char *name = NULL;
++	struct acpi_clk *aclk;
++	struct clk_hw *clk;
++	unsigned int idx;
++	char buf[64];
++	u64 rate;
++
++	if (res->type != ACPI_RESOURCE_TYPE_CLOCK_INPUT)
++		return 1;
++
++	clkres = &res->data.clock_input;
++	idx = data->idx++;
++
++	if (clkres->mode || clkres->resource_source.string_length) {
++		acpi_handle_info(adev->handle, "Only fixed rate clocks supported for now.\n");
++		return 1; /* keep going */
++	}
++
++	if (clkres->frequency_divisor == 0 || clkres->scale > 2)
++		return -EFAULT;
++
++	rate = DIV_ROUND_UP_ULL((u64)clkres->frequency_numerator * clk_scale[clkres->scale],
++				clkres->frequency_divisor);
++	if (rate > ULONG_MAX) {
++		acpi_handle_info(adev->handle, "Fixed clock rate is too high.\n");
++		return 1; /* keep going */
++	}
++
++	/* When registering a clk_hw the name must be unique across all devs */
++	snprintf(buf, sizeof(buf), "%s-clk%u", dev_name(dev), idx);
++
++	clk = clk_hw_register_fixed_rate(dev, buf, NULL, 0, (unsigned long)rate);
++	if (IS_ERR(clk))
++		return PTR_ERR(clk);
++
++	if (idx > 0) {
++		/* When registering a clkdev the name must be <= 16 characters */
++		snprintf(buf, sizeof(buf), "acpi-clk%u", idx);
++		name = buf;
++	}
++
++	lookup = clkdev_hw_create(clk, name, "%s", dev_name(dev));
++	if (!lookup)
++		goto err_unregister_clk_hw;
++
++	aclk = kzalloc_obj(*aclk);
++	if (!aclk)
++		goto err_unregister_clkdev;
++
++	INIT_LIST_HEAD(&aclk->list);
++	aclk->lookup = lookup;
++	aclk->clk = clk;
++
++	list_add_tail(&aclk->list, &adev->clk_list);
++
++	return 1;
++
++err_unregister_clkdev:
++	clkdev_drop(lookup);
++err_unregister_clk_hw:
++	clk_hw_unregister_fixed_rate(clk);
++	return -ENOMEM;
++}
++
++static void __acpi_dev_remove_clocks_unlocked(struct acpi_device *adev)
++{
++	struct list_head *list, *tmp;
++	struct acpi_clk *aclk;
++
++	list_for_each_safe(list, tmp, &adev->clk_list) {
++		aclk = container_of(list, struct acpi_clk, list);
++
++		list_del(&aclk->list);
++		clkdev_drop(aclk->lookup);
++		clk_hw_unregister_fixed_rate(aclk->clk);
++		kfree(aclk);
++	}
++}
++
++/**
++ * acpi_dev_init_clocks - Register ACPI clocks of a device
++ * @adev: ACPI device node.
++ *
++ * This function will register the clock resources of the ACPI device against
++ * the common clock framework. The first clock can then be obtained with
++ * clk_get(dev, NULL), every other clock can be obtained with
++ * clk_get(dev, "acpi-clkX") (where X starts at 1 for the 2nd clock).
++ *
++ * Returns a negative errno code on error, zero on success.
++ */
++int acpi_dev_init_clocks(struct acpi_device *adev)
++{
++	struct acpi_clk_data data = { .adev = adev };
++	LIST_HEAD(list);
++	int err = 0;
++
++	if (!IS_ENABLED(CONFIG_COMMON_CLK))
++		return 0;
++
++	guard(mutex)(&acpi_clk_mutex);
++
++	if (list_empty(&adev->clk_list)) {
++		err = acpi_dev_get_resources(adev, &list,
++					     acpi_add_fixed_clock, &data);
++		if (err)
++			__acpi_dev_remove_clocks_unlocked(adev);
++	}
++
++	return err;
++}
++
++/**
++ * acpi_dev_remove_clocks - Unregister ACPI clocks of a device
++ * @adev: ACPI device node.
++ *
++ * This function will unregister any ACPI clock previously registered against
++ * the common clock framework by acpi_dev_init_clocks().
++ */
++void acpi_dev_remove_clocks(struct acpi_device *adev)
++{
++	if (!IS_ENABLED(CONFIG_COMMON_CLK))
++		return;
++
++	guard(mutex)(&acpi_clk_mutex);
++
++	__acpi_dev_remove_clocks_unlocked(adev);
++}
+diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+index 9218264f8da1..d86ecaf1d435 100644
+--- a/drivers/acpi/scan.c
++++ b/drivers/acpi/scan.c
+@@ -649,6 +649,7 @@ static void acpi_device_del_work_fn(struct work_struct *work_not_used)
+ 		blocking_notifier_call_chain(&acpi_reconfig_chain,
+ 					     ACPI_RECONFIG_DEVICE_REMOVE, adev);
+ 
++		acpi_dev_remove_clocks(adev);
+ 		acpi_device_del(adev);
+ 		/*
+ 		 * Drop references to all power resources that might have been
+@@ -1882,6 +1883,7 @@ void acpi_init_device_object(struct acpi_device *device, acpi_handle handle,
+ 	struct acpi_device *parent = acpi_find_parent_acpi_dev(handle);
+ 
+ 	INIT_LIST_HEAD(&device->pnp.ids);
++	INIT_LIST_HEAD(&device->clk_list);
+ 	device->device_type = type;
+ 	device->handle = handle;
+ 	device->dev.parent = parent ? &parent->dev : NULL;
+@@ -2444,6 +2446,10 @@ static int acpi_bus_attach(struct acpi_device *device, void *first_pass)
+ 		return 0;
+ 	}
+ 
++	if (!device->flags.visited &&
++	    device->device_type == ACPI_BUS_TYPE_DEVICE)
++		acpi_dev_init_clocks(device);
++
+ 	if (device->handler)
+ 		goto ok;
+ 
+diff --git a/include/acpi/acpi_bus.h b/include/acpi/acpi_bus.h
+index fad52a96d613..5b0710057465 100644
+--- a/include/acpi/acpi_bus.h
++++ b/include/acpi/acpi_bus.h
+@@ -466,6 +466,7 @@ struct acpi_device {
+ 	struct list_head physical_node_list;
+ 	struct mutex physical_node_lock;
+ 	void (*remove)(struct acpi_device *);
++	struct list_head clk_list;
+ };
+ 
+ /* Non-device subnode */
 -- 
 2.47.3
 
