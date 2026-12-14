@@ -1,75 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030830;
-	b=YXv+v5LSbu7PuTJlQbR2jDo40lKswq54qlyoyx4WYWLPF6cXPXT07THkpcFISTZG5XBv
-	 QOEe9qa4YAnHt5d1yDDDQ1t2GAY1dMRv2ErSmwGGmpekhlD/j4ToUgAGaLY3sp0KEdxxc
-	 L/U1rN9VSKT2FJvUR9ETwWDKziqXcH2+9YfdcW902UUR7Bnvh5QWqN8nyQQagoHeUQD3K
-	 b9TRHtQIFX4WYUyvu9pptmUoRI2xtPBNsb8azrTd3R3ayPS1lJHNDObnWlgdWwqQoFe/q
-	 uhBPFQ9jtq/M+Q1kuLVQEtlD+pdeNdqd6/aXJ08N2HsBCDPfZSyOTB60lBA34bJcbxQ==
+	t=1797238011;
+	b=eWwgPOO8qgOm9ipJ/RuuEnvbveKBKEB/CzzRgo9SB6SK9A1edFwAZGZvd6gsYWaL20hi
+	 ZHDBNkpfetsA1WuPgIOJKnwwjjqmqRJISpWlw0jSj7KHG97lyvu67W2fLsmSHO77kppgz
+	 LM2H9pQCFiO7rV2KdeD3UXvdfS8nkIAORAgbNSWwKof+paVGxzYfldI9YKe5MEQML5CDW
+	 bY5Etpq4BHXQkJu4+Q8C46ZD7nVR1cv47me65k0Tn0/F+glclxzLlW4PSTC9xkzgXybGA
+	 UgAuPNvds+EOgUjq2R3hVVBgpgjDVCrsSZL4UAhJud9+Xoa+X9GHgPaWG1fSbdoM2GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030830;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OOzZdJurZNTV/eU7bloMmPni3IDIMuOV8UhOdMYf1kA=;
-	b=3vfs8+SPRCrzLFQrcS+Y31W5D50lK7ZtcaeUKVmBLvCyC4Aykcpg2Hbp1cQi/AviQJjc
-	 62fxqW2eeoVAaTbQxYkCVxkR0Zz0tGdAbzVhJV+K7BKq8NMHI9G8avKwNY/iuMNhPaPBV
-	 8V5vtgdxEcmFnZeMDnvdHrL/cUBM9CbGddBvhEi4rUdmNKkOC5LVmf1i7dZOklNQiEL9e
-	 +N1072NF0YGvNUQYcCGe57hy0HMypDjlTnxARblzDOLiya/oRwYbjEjAoC+cH0NULqtbr
-	 CaMGVak0DUT9L2NTw7roX/IztAHvvD3VGYoCxBsfBxYrwsSTbydpyFIuF4UckLNRiYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238011;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=IxAWqpki34N26bTkqXdvEzz/PC1cKXRUfKrHZBCjWTQ=;
+	b=CVfjB7GfDDdOk5MoMF8oUt6tzhDWokyzzNCm57IxdlsvfGMVVZ3L3/abVwbgGR94qNkL
+	 NSXRtyOAYE6eb84DcVYcRVv2kgclsm85obiep/+zumuv3ZI8RC1VBXEhY9FNVc7h/dVMq
+	 x8MZlWR1dS+LUCX8j/5xFZlKW5xDuhcKvh8sNPVVxz1UPHFOXz76RgfriPRZeL5YirbUS
+	 vtXw+x1Zkx0zY6iQiCt5IVqi6dC4B8ZL1MQz/flGDd5lAwaKgbRRLQNRQnvC/QaaX90Q6
+	 y/gj1ctVbkNaKSwyfJMhHF5mliM8f+jyIAtjlgJj6UyMl0EdDmeuQaA6yuEtPJxjmxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BZICsm/E";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HpRxQX5R;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46EC606A31A;
-	Fri, 11 Dec 2026 23:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC2A606A31D
+	for <acpica-devel@lists.linux.dev>; Mon, 14 Dec 2026 08:46:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC2A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BZICsm/E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A8F61F01562;
-	Fri, 11 Dec 2026 23:13:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797030830;
-	bh=OOzZdJurZNTV/eU7bloMmPni3IDIMuOV8UhOdMYf1kA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BZICsm/EJQxRq6W5DMUHlh3AxEntpK/W4UTXLPc5Q/nwc0h7PAp/iXehKo7YR+BMs
-	 taIALv/OFajAPOm+uNXCam9Pm8WlCQ+c5jQopeI8Sso/3jbUzs5GKVisKkg9VoA+Jr
-	 39vGofSw4+smi/0G+uoMSRkUXJ7AWP4mYviOCnpkUN0X8knJ3Thuzh9yOVDr4t0b8L
-	 zFb0MBwzykLg0uXA3AlbDrnDbRIqr1IXyaPZnhfaOrgwAkXDcAjRZ50uhv38Fr2Cxc
-	 ATeb5N4V9AuqI33EJKGLVMd7S7CVe/za/EW19TNtzH9aGjn08+Mn+4rYozm7isdUEU
-	 uGtvIXl/nyYlQ==
-Date: Fri, 11 Dec 2026 23:13:36 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ahmed Tiba <ahmed.tiba@arm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
- <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
- <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
- Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
- <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
- <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
- Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
- linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
- linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
- pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
- David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
- Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
- sourabhjain@linux.ibm.com
-Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
-Message-ID: <20261211231336.776e20c6@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HpRxQX5R
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id BF80A1A1AA0;
+	Mon, 14 Dec 2026 08:46:46 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 74BA960223;
+	Mon, 14 Dec 2026 08:46:46 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3EC9B11ED2B26;
+	Mon, 14 Dec 2026 09:46:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797238005; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=IxAWqpki34N26bTkqXdvEzz/PC1cKXRUfKrHZBCjWTQ=;
+	b=HpRxQX5RXirwg3xy9cdi7JsUHoiduzphS5aJLk77DjTTpSLz8esic2A0HfRJkEWJjbQk2O
+	j+7Rj2ZzESanLvwPDrlC27R0mdKt8cK/lAzX/ffZSimhBAhxIRgvoN2LNJ9Ty8CA3bC7M4
+	kdUIRiVPJNwjbiFqUXhJsAS42qLRCQ9XCAar1LxFiRHfb77tqxIHKN4AgfA1uuZTgXBLG5
+	9z1Kw9oE9WZpiYeR57cXisi9yerETZ1wy8F/ABFffociaJ1WeBUEnqByqHBXZ0CUvlEH08
+	MDDPg3SirWEmT7STXAD816qbwPTWObMxVM9SgL0yG43v4kZ0rxvlTIUFSHGi7w==
+Message-ID: <3ccf3e38ce760c678319a5fe381a6879a6c82a10.camel@bootlin.com>
+Subject: Re: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Len Brown <lenb@kernel.org>, Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney	 <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Russell King <linux@armlinux.org.uk>, Maciej Wieczor-Retman
+ <maciej.wieczor-retman@intel.com>,  Pawel Chmielewski
+ <pawel.chmielewski@intel.com>, linux-acpi@vger.kernel.org,
+ linux-clk@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ acpica-devel@lists.linux.dev, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>, gregory.clement@bootlin.com,
+ maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com
+Date: Mon, 14 Dec 2026 09:46:37 +0100
+In-Reply-To: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
+References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
+	 <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -79,178 +80,56 @@ List-Unsubscribe: <mailto:acpica-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:acpica-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 03 Dec 2026 13:40:27 +0000
-Ahmed Tiba <ahmed.tiba@arm.com> wrote:
+Hi Rafael,
 
-> Add a firmware-first CPER provider that reuses the shared
-> GHES helpers, wire it into the RAS Kconfig/Makefile and
-> document it in the admin guide.
-> 
-> Update MAINTAINERS now that the driver exists.
-> 
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
-A few things inline. + I fully agree with Bjorn that there is stuff
-in here that looks like it would be better as precursor patches.
+Le vendredi 11 d=C3=A9cembre 2026 =C3=A0 20:06 +0100, Rafael J. Wysocki (In=
+tel) a =C3=A9crit=C2=A0:
+> On Fri, Dec 11, 2026 at 1:26=E2=80=AFPM Paul Cercueil <paul.cercueil@boot=
+lin.com>
+> wrote:
+> >=20
+> > Hi,
+> >=20
+> > Here's the v11 of my patchset that adds partial support for ACPI 6.5
+> > clock resources.
+> >=20
+> > It addresses comments from the never-happy Sashiko.
+>=20
+> That still complains about a possible NULL pointer deref in patch 3:
+>=20
+> https://sashiko.dev/#/patchset/20261211122620.106367-1-paul.cercueil%40bo=
+otlin.com
+>=20
+> Is this real?
 
-Thanks
+It is "real" if you consider a world where it's possible to have a valid st=
+ruct
+device "dev" pointer where dev_name(dev) =3D=3D NULL. Sashiko seems to find=
+ a case
+where it could happen but reading the report it does sound like it's blamin=
+g my
+patchset for preexisting bugs elsewhere.
 
-Jonathan
+> > The two parts (clk and ACPI) are needed for client code to just
+> > clk_get() the ACPI clocks, but there is no dependency between the two,
+> > which means that they can go through different trees if you think it's
+> > better this way.
+>=20
+> Well, I guess it's better to route them together, but then I'd like to
+> get a tag on the clk part from someone.
+>=20
+> Anyway, I think that this has just missed the mark for 7.5 because
+> I'll be sending pull requests for it next week and I want stuff to get
+> some linux-next coverage before I request it to be pulled.=C2=A0 Sorry
+> about that.
+>=20
+> So please take your time, make Sashiko happy and target 7.6.
 
+Making Sashiko happy is a task in itself, heh.
 
-> diff --git a/drivers/ras/cper-esource.c b/drivers/ras/cper-esource.c
-> new file mode 100644
-> index 000000000000..221b5f97e335
-> --- /dev/null
-> +++ b/drivers/ras/cper-esource.c
-> @@ -0,0 +1,356 @@
+Ok, I'll hibernate this until next -rc1 then.
 
-
-> +static int cper_esource_init_pool(void)
-> +{
-> +	struct device_node *np;
-> +	unsigned int count = 0;
-> +	int rc = 0;
-> +
-> +	mutex_lock(&cper_esource_pool_lock);
-
-guard()() and return directly on error.
-
-> +	if (cper_esource_pool_ready)
-> +		goto out_unlock;
-> +
-> +	for_each_compatible_node(np, NULL, "arm,ras-cper")
-> +		if (of_device_is_available(np))
-> +			count++;
-> +
-> +	rc = ghes_estatus_pool_init(count ?: 1);
-> +	if (!rc)
-> +		cper_esource_pool_ready = true;
-> +
-> +out_unlock:
-> +	mutex_unlock(&cper_esource_pool_lock);
-> +	return rc;
-> +}
->
-> +
-> +static void cper_esource_ack(struct cper_esource *ctx)
-> +{
-> +	u32 val;
-> +
-> +	if (!ctx->ack.present)
-> +		return;
-> +
-> +	val = readl(ctx->ack.addr);
-> +	writel(val | BIT(0), ctx->ack.addr);
-
-Why that bit? Probably wants a define to give it a fancy name
-+ a spec reference next to that to tell us why BIT(0) is magic.
-
-> +}
-
-> +
-> +static int cper_esource_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct cper_esource *ctx;
-> +	resource_size_t status_start;
-> +	size_t size;
-> +	int source_id;
-> +	int rc;
-> +
-> +	ctx = devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
-
-	ctx = dev_kzalloc_obj(dev, *ctx);
-Whole tree moved to this style recently.
-
-
-> +	if (!ctx)
-> +		return -ENOMEM;
-> +
-> +	ctx->dev = dev;
-> +
-> +	ctx->status = cper_esource_map_region(dev, 0, &size, &status_start);
-> +	if (IS_ERR(ctx->status))
-> +		return PTR_ERR(ctx->status);
-> +
-> +	if (!IS_ALIGNED(status_start, sizeof(ctx->estatus->block_status)))
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "status resource is not naturally aligned\n");
-> +
-> +	ctx->status_len = min_t(size_t, size, GHES_ESTATUS_MAX_SIZE);
-
-Why do you need to force the type here?  min() is almost always the right choice
-unless something odd is going on.
-
-> +	if (size > ctx->status_len)
-> +		dev_warn(dev, "using the first %zu bytes of the status region\n",
-> +			 ctx->status_len);
-
-Warning should probably indicate why that is bad.
-
-> +	if (ctx->status_len < sizeof(*ctx->estatus))
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "status region is smaller than a CPER header\n");
-> +
-> +	rc = cper_esource_init_ack(ctx);
-> +	if (rc)
-> +		return rc;
-> +
-> +	rc = cper_esource_init_pool();
-> +	if (rc)
-> +		return rc;
-> +
-> +	ctx->estatus = devm_kzalloc(dev, ctx->status_len, GFP_KERNEL);
-> +	if (!ctx->estatus)
-> +		return -ENOMEM;
-> +
-> +	/* Keep source_id 0 unused so a zeroed header is never treated as valid. */
-> +	source_id = ida_alloc_min(&cper_esource_source_ids, 1, GFP_KERNEL);
-> +	if (source_id < 0)
-> +		return source_id;
-> +	if (source_id > U16_MAX) {
-
-ida_alloc_range() and clamp it to between 1 and U16_MAX.  
-
-
-> +		ida_free(&cper_esource_source_ids, source_id);
-> +		return -ENOSPC;
-> +	}
-> +
-> +	ctx->generic.header.type = ACPI_HEST_TYPE_GENERIC_ERROR;
-> +	ctx->generic.header.source_id = source_id;
-> +
-> +	rc = devm_add_action_or_reset(dev, cper_esource_release_source_id,
-> +				      ctx);
-> +	if (rc)
-> +		return rc;
-> +
-> +	ctx->generic.notify.type = ACPI_HEST_NOTIFY_EXTERNAL;
-> +	ctx->generic.error_block_length = ctx->status_len;
-> +
-> +	ctx->irq = platform_get_irq(pdev, 0);
-> +	if (ctx->irq < 0)
-> +		return ctx->irq;
-> +
-> +	rc = devm_request_irq(dev, ctx->irq, cper_esource_irq, 0,
-> +			      dev_name(dev), ctx);
-> +	if (rc)
-> +		return dev_err_probe(dev, rc, "failed to request interrupt\n");
-> +
-> +	disable_irq(ctx->irq);
-
-IRQF_NO_AUTOEN as flag to the request and can drop this disable call.
-However I would like a comment on why it is necessary to disable it before
-calling cper_esource_process but you couldn't just do that before requesting
-the irq.
-
-
-> +	cper_esource_process(ctx);
-> +	enable_irq(ctx->irq);
-> +
-> +	return 0;
-> +}
-
-
+Cheers,
+-Paul
