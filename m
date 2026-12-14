@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238011;
-	b=eWwgPOO8qgOm9ipJ/RuuEnvbveKBKEB/CzzRgo9SB6SK9A1edFwAZGZvd6gsYWaL20hi
-	 ZHDBNkpfetsA1WuPgIOJKnwwjjqmqRJISpWlw0jSj7KHG97lyvu67W2fLsmSHO77kppgz
-	 LM2H9pQCFiO7rV2KdeD3UXvdfS8nkIAORAgbNSWwKof+paVGxzYfldI9YKe5MEQML5CDW
-	 bY5Etpq4BHXQkJu4+Q8C46ZD7nVR1cv47me65k0Tn0/F+glclxzLlW4PSTC9xkzgXybGA
-	 UgAuPNvds+EOgUjq2R3hVVBgpgjDVCrsSZL4UAhJud9+Xoa+X9GHgPaWG1fSbdoM2GQ==
+	t=1797258678;
+	b=4ybjurcon2ECXpzuVxbUU3cRFJCcP5JC2t8q+HficDipLky4gxWVmlekhYNxt9KZE82g
+	 fYaXowvitRkPJH5tMFHGekBMqZCPmMeZiOdmy1RsrgJnHaY6FHxHhG5RFFhaWHZWHNb3N
+	 AKa0FjmulNm68xZ/gKOCbWklhlDb18NtJWyI2W40hksKU0bNapJrv5mZpv+iPyF6b/Mg3
+	 2sMvLRgwQ2UlJd6buCcZg0FIeyYCbcy56/1kfcTAmuBsbKIS7JxA5PGCbgJIFl51nQvAn
+	 G5SVnKNEN8tN+3aKSajGy4Tp2JOyD71053mAbEPBYonTiF/6GSR5CIijS7xi9+5R5vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238011;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=IxAWqpki34N26bTkqXdvEzz/PC1cKXRUfKrHZBCjWTQ=;
-	b=CVfjB7GfDDdOk5MoMF8oUt6tzhDWokyzzNCm57IxdlsvfGMVVZ3L3/abVwbgGR94qNkL
-	 NSXRtyOAYE6eb84DcVYcRVv2kgclsm85obiep/+zumuv3ZI8RC1VBXEhY9FNVc7h/dVMq
-	 x8MZlWR1dS+LUCX8j/5xFZlKW5xDuhcKvh8sNPVVxz1UPHFOXz76RgfriPRZeL5YirbUS
-	 vtXw+x1Zkx0zY6iQiCt5IVqi6dC4B8ZL1MQz/flGDd5lAwaKgbRRLQNRQnvC/QaaX90Q6
-	 y/gj1ctVbkNaKSwyfJMhHF5mliM8f+jyIAtjlgJj6UyMl0EdDmeuQaA6yuEtPJxjmxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258678;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=tmz4Xq0Zxe2ftQDwxivy8ElyOT5skWBI5UmVyftW/TM=;
+	b=eLK2Sy1llNXRrcXSZk1dAkwBLjk8S4GFxFEBbC66CVzoC7C+mJZ58C2qSuU9nrOQ+Z6M
+	 v5rRDZSWs6hi2WYHVNGn7IL4ba1ARAhbu2DNAn46KyknZBvqP5/84zD2hPoZ1+lHgw/xr
+	 keY89TTcGoMIpr+81XojVGH+d0oE3hiAzcxWYKnBmPo+lxfYLSJVQCefnCFzrkpQfbofT
+	 vGfY3k3svpUkAWBjtYXAQgs3Gk5PIlKIvONyLnBzwNAhMW4gU3TIS8b4Kwbw89oD0HA1z
+	 +6eleVvMTbQNru8JB+Qgf79OS1K8xzAkHCZkfk15agctWoh6tTXdS2ZCl5FqyBF1kaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HpRxQX5R;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZM2fr5s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC2A606A31D
-	for <acpica-devel@lists.linux.dev>; Mon, 14 Dec 2026 08:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC2A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D5F606A31D;
+	Mon, 14 Dec 2026 14:31:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HpRxQX5R
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id BF80A1A1AA0;
-	Mon, 14 Dec 2026 08:46:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 74BA960223;
-	Mon, 14 Dec 2026 08:46:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3EC9B11ED2B26;
-	Mon, 14 Dec 2026 09:46:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797238005; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=IxAWqpki34N26bTkqXdvEzz/PC1cKXRUfKrHZBCjWTQ=;
-	b=HpRxQX5RXirwg3xy9cdi7JsUHoiduzphS5aJLk77DjTTpSLz8esic2A0HfRJkEWJjbQk2O
-	j+7Rj2ZzESanLvwPDrlC27R0mdKt8cK/lAzX/ffZSimhBAhxIRgvoN2LNJ9Ty8CA3bC7M4
-	kdUIRiVPJNwjbiFqUXhJsAS42qLRCQ9XCAar1LxFiRHfb77tqxIHKN4AgfA1uuZTgXBLG5
-	9z1Kw9oE9WZpiYeR57cXisi9yerETZ1wy8F/ABFffociaJ1WeBUEnqByqHBXZ0CUvlEH08
-	MDDPg3SirWEmT7STXAD816qbwPTWObMxVM9SgL0yG43v4kZ0rxvlTIUFSHGi7w==
-Message-ID: <3ccf3e38ce760c678319a5fe381a6879a6c82a10.camel@bootlin.com>
-Subject: Re: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Len Brown <lenb@kernel.org>, Stephen Boyd <sboyd@kernel.org>, Brian
- Masney	 <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
- Russell King <linux@armlinux.org.uk>, Maciej Wieczor-Retman
- <maciej.wieczor-retman@intel.com>,  Pawel Chmielewski
- <pawel.chmielewski@intel.com>, linux-acpi@vger.kernel.org,
- linux-clk@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
- acpica-devel@lists.linux.dev, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>, gregory.clement@bootlin.com,
- maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com
-Date: Mon, 14 Dec 2026 09:46:37 +0100
-In-Reply-To: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
-References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
-	 <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZM2fr5s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186DC1F01563;
+	Mon, 14 Dec 2026 14:31:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797258678;
+	bh=tmz4Xq0Zxe2ftQDwxivy8ElyOT5skWBI5UmVyftW/TM=;
+	h=From:To:Cc:Subject:Date;
+	b=bZM2fr5spZmErUoYHJhVfubgRUf3nmHGh+mgVv+L3pn20eMrJbrgf/2N93zKq0SvO
+	 8HO5oGiuqN0kA0qTPHMPE/vmelbO3DT1g7PysHHWmtwjzmu+YuQp4EfraSjBAoh7gR
+	 cuzNLHLg6J1DEhG6RUcRjg74Sk3GXFmohMBZNaZ4THgSC4wMZhbwAGTw2qKOn+Gwl2
+	 1Bk38Sf7Iskvs3YrzXWkqTZLuxY2HatOsWmx1IOjVleS2Gb2Ca+WEFF4sJnQjFFBUH
+	 xgzwmcPPESJn17yt7W1+Q3NuSQPLS2+MlHcC3oqsrmFOr00ppTTlUTNisnDAji59zo
+	 XiS0fksmeKU7w==
+From: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Linux ACPI <linux-acpi@vger.kernel.org>
+Cc: ACPICA develompment <acpica-devel@lists.linux.dev>,
+ Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+ "Chmielewski, Pawel" <pawel.chmielewski@intel.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject:
+ [PATCH v1] ACPICA: Make acpi_evaluate_object() free buffer on copy failure
+Date: Mon, 14 Dec 2026 15:31:15 +0100
+Message-ID: <5137545.GXAFRqVoOG@rafael.j.wysocki>
+Organization: Linux Kernel Development - Intel
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -80,56 +59,85 @@ List-Unsubscribe: <mailto:acpica-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:acpica-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Hi Rafael,
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-Le vendredi 11 d=C3=A9cembre 2026 =C3=A0 20:06 +0100, Rafael J. Wysocki (In=
-tel) a =C3=A9crit=C2=A0:
-> On Fri, Dec 11, 2026 at 1:26=E2=80=AFPM Paul Cercueil <paul.cercueil@boot=
-lin.com>
-> wrote:
-> >=20
-> > Hi,
-> >=20
-> > Here's the v11 of my patchset that adds partial support for ACPI 6.5
-> > clock resources.
-> >=20
-> > It addresses comments from the never-happy Sashiko.
->=20
-> That still complains about a possible NULL pointer deref in patch 3:
->=20
-> https://sashiko.dev/#/patchset/20261211122620.106367-1-paul.cercueil%40bo=
-otlin.com
->=20
-> Is this real?
+If an acpi_evaluate_object() caller requests return buffer allocation
+by passing a buffer with the length set to ACPI_ALLOCATE_BUFFER to it,
+and the buffer is allocated successfully, but the subsequent
+acpi_ut_copy_iobject_to_eobject() call fails, the buffer is not
+freed.
 
-It is "real" if you consider a world where it's possible to have a valid st=
-ruct
-device "dev" pointer where dev_name(dev) =3D=3D NULL. Sashiko seems to find=
- a case
-where it could happen but reading the report it does sound like it's blamin=
-g my
-patchset for preexisting bugs elsewhere.
+However, many callers assume that they need not free the return buffer
+when acpi_evaluate_object() returns an error and the buffer memory may
+be leaked.
 
-> > The two parts (clk and ACPI) are needed for client code to just
-> > clk_get() the ACPI clocks, but there is no dependency between the two,
-> > which means that they can go through different trees if you think it's
-> > better this way.
->=20
-> Well, I guess it's better to route them together, but then I'd like to
-> get a tag on the clk part from someone.
->=20
-> Anyway, I think that this has just missed the mark for 7.5 because
-> I'll be sending pull requests for it next week and I want stuff to get
-> some linux-next coverage before I request it to be pulled.=C2=A0 Sorry
-> about that.
->=20
-> So please take your time, make Sashiko happy and target 7.6.
+Even though the above scenario is quite unlikely to occur in practice,
+update acpi_evaluate_object() to free the buffer and clear its pointer
+in that situation.
 
-Making Sashiko happy is a task in itself, heh.
+Note that acpi_evaluate_object_typed() frees the dynamically allocated
+buffer on failure, but only if the return object type does not match
+the requested one.  On other errors it returns without freeing the
+return buffer and the acpi_evaluate_object() change above makes it be
+more consistent in that respect.
 
-Ok, I'll hibernate this until next -rc1 then.
+Also note that acpi_evaluate_object() callers need to check the
+return buffer pointer for dynamically allocated buffers even on
+success, so clearing its pointer on failure should not be problematic.
 
-Cheers,
--Paul
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+---
+
+Normally, this would first go to upstream ACPICA to follow the usual
+rules, but since many Linux callers of acpi_evaluate_object() assume
+that they need not free the output object allocated by it on errors,
+it is better to make this change in Linux first and backport it.
+
+This is "stable" material, but it is hard to a specific commit fixed
+by it, as the problem has been there forever.
+
+---
+ drivers/acpi/acpica/nsxfeval.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+--- a/drivers/acpi/acpica/nsxfeval.c
++++ b/drivers/acpi/acpica/nsxfeval.c
+@@ -166,6 +166,7 @@ acpi_evaluate_object(acpi_handle handle,
+ 		     struct acpi_buffer *return_buffer)
+ {
+ 	acpi_status status;
++	u8 free_buffer_on_error = FALSE;
+ 	struct acpi_evaluate_info *info;
+ 	acpi_size buffer_space_needed;
+ 	u32 i;
+@@ -395,6 +396,10 @@ acpi_evaluate_object(acpi_handle handle,
+ 					 &buffer_space_needed);
+ 	if (ACPI_SUCCESS(status)) {
+ 
++		if (return_buffer->length == ACPI_ALLOCATE_BUFFER) {
++			free_buffer_on_error = TRUE;
++		}
++
+ 		/* Validate/Allocate/Clear caller buffer */
+ 
+ 		status = acpi_ut_initialize_buffer(return_buffer,
+@@ -414,6 +419,13 @@ acpi_evaluate_object(acpi_handle handle,
+ 			status =
+ 			    acpi_ut_copy_iobject_to_eobject(info->return_object,
+ 							    return_buffer);
++			if (ACPI_FAILURE(status) && free_buffer_on_error) {
++				/*
++				 * Free a buffer created via ACPI_ALLOCATE_BUFFER.
++				 */
++				acpi_os_free(return_buffer->pointer);
++				return_buffer->pointer = NULL;
++			}
+ 		}
+ 	}
+ 
+
+
+
