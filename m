@@ -1,155 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.83.57
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797417198;
-	b=t5eHnkj8PB+O99fMOpxUtjCPAMsd6l77flpH3wZDXFdMto/zczQGaQyR3X66uXvVN1tN
-	 hXMhKOTgIwXC+KyQRUBsyhR2Uk82Nx1B7EHAqnq8ymFV7eFug7hbMqTif4Nny6gWqQVea
-	 if+FzWn9CbnTwXK6IhJP01Nn2VoXJTJ8wSOBGpdgSZ4pPK9jcjo+LtkuzJDK38XseZPbH
-	 JVuWsYFWCWDXDJqUUKvvb9mX8DOpYOhuQNuwpB7Ht5ezz/QfsKxcq1muZMRkn1bPZYtgn
-	 OnLkGKOmzPAIf9KkU9xmiTdBNyOvX81ZIospws51OAIag7n4LdI3FmrCKhgw+ou615g==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417198;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Authentication-Results-Original:Received:Received:
-	 Message-ID:Date:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:x-checkrecipientrouted:NoDisclaimer:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=c9+pOaymlMXCrlalCeW2YpJS/G85j8ftaSe8Q4CsR4U=;
-	b=oxA6qK8IUnalAUcwZaE6UFb6Y7VHEpVeu6F7oa2sFGyQU3l8EyKc1OM1t+ezxUH4Ne9O
-	 qs/DWl79dmdB0wFwSmI7gYLDfrmsPe+3A01udYIRJKkzxmrCJ/nCXeg/QQmEz5e3GdTL9
-	 MC62M/9M7JIZ+wuhHHZCEU5y25RZLR1E5/MMICd4ZBwAxAszoctab485tdG19B8QGPAaT
-	 L1eLqipCDSLJluYKscy8bmZPEFzrFjyMOxkGg8qQKUtODvayMViJYPD9OYUIx2yJnRlF8
-	 lYIFRcNnw5k7hLORbhvDZmp/akN1atxxT7MKuxyhDX0/DFQC2I8Co98nAeOyO3la2Jg==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RXhJu22T;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RXhJu22T;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.83.57
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013057.outbound.protection.outlook.com [52.101.83.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797519787;
+	b=Tc4ux+z5U2ChHo5oj9fpYGhXyO427UBibjq/+46tjuKx5YC9HUvwYjpsfEDFImIr/iB2
+	 Sobt05k3cMnOsDaMLX5jBbHGKNfdNTvwGxsaQQrzV+1rXJ9Fl6wxP64XhqEJ+1RxgE/Bq
+	 Jc5yOPi3xRvi1rndnhnP5fLi/iTpMEU5F9/6c56P2hhS4R5DoM4bKh7HKQvAwmqQHl1eH
+	 5cIL7k1ez08yKx/hgTfnDJCSwhq+R0oSQQL/52RsMz1E+iC4bOiM/uEFspBlnkfrLBKaY
+	 pX/g9Dnqayavw+iiA+r6do3kClYLPkmjSnTIV80nZGAebJbL14idwCNE42ZeOmki9gQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519787;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JOW+7K7+445PAngByQOIV/RBAogTwJC8svQtwoXBsOY=;
+	b=o9y+9vsL6xCQL5tt46mEdEt/iFMBG73dHH5akdDnljZxbzrbFJ1CFsBn9Ovb7KD7N7pb
+	 eIPvPgzXPCCpr6zOmtZsR2TwG0U2QWYJyGRPnh8vL7DYmTT/bcglc1Focg8n/hqUonaxX
+	 bkr6K1webKQRgGD1WyFJfNBFKaQoR8aSc+nAGiozKhIclAqvKEAtELtx0thojjpOX9jtT
+	 SqsbiNV3q5mHdq1uzTlv7EJ5WxH0K+7XXAWLeacnYtAOIeTp/kPw9Aex46d+iYBizJx0P
+	 Gpc4Lz5NjjYSTozGo91XNObuX3BvuBpsS7OVo/dnQWFNy9LsMIQWjQhDtcDgKeh0SDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CISG2otr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA975606A695
-	for <acpica-devel@lists.linux.dev>; Wed, 16 Dec 2026 10:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA975606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D2B606A329;
+	Thu, 17 Dec 2026 15:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RXhJu22T;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=RXhJu22T
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=DxLLuOM6aCo5rupCOND9MXzOcUsWSY077SrGqlU8Obwl1czdShjzWChHDxmyM02Q0PKhWIF2L0itElty5C9Avn3Oe4pQkVUIdtDp3DyBpbLcWg/yJJDIEf0szDBtm8JL1x+01rj2s+yrEC0PUImLweYWUuMXClMdjhl2N+3zM6IXpDoUM/4knMjZBvC587UpvmZJ+we8nOiYejR2Qm9wdqM3Wn6o+MfH/HpetavJ6asLK4E2UywZYN78XXbkkMBOrCMiueW7S6r4oXUkP3ORfcSz0Rol5q6Q0ufr+dT+1TyYkDPN0KBkFpQMn4me9RoYHEkZTc0DFsyh7fDHHD0Aaw==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c9+pOaymlMXCrlalCeW2YpJS/G85j8ftaSe8Q4CsR4U=;
- b=gcBukqSChUJ67Amw/o+mp02Zh8bctc1Gre5z8z8h0lH1kD+7KjagXdm5o3kPGxdNrZy7OA3FUHNXCO95wIGUlklRuHFzejyRJV5+J16EkmziPk7U1Xo5cm4AXFiAy6ruRw76A/MukXzgpNiAHGRfvtV2gsAc3VmY0hO0Gs0YqYekTd/8+Nlw61peHr9CIJclaKIHJDemh0RTNsPM44J4QG3SZm+Lx7lD1PF0F76M5AhHgzdVXD9KHQJhKJJWyIOJy4ijlnM3QHcn/yIduAAXOM+bNcRjKYYbiguRM1E8SBumITZHhkGqEgU7iE7RUYFwDu8nTJWDmux1zwihth0JHA==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=arm.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
- dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=c9+pOaymlMXCrlalCeW2YpJS/G85j8ftaSe8Q4CsR4U=;
- b=RXhJu22T17kspcpGbm+JcQizAbqrYcPOyjfvlPUmv6Tgjag6UNyxHaMyiZwvz/scQNiFSVdWGCJWEAIyUxKKRMUBpo01HoRwaH6w2LQ8ZXi6IpNwR9sDKxxjroczNdUok+GZICqpa5AgkpwLMeOPThQzP+L5SnFRonn77vc3S6A=
-Received: from MI1P293CA0029.ITAP293.PROD.OUTLOOK.COM (2603:10a6:290:3::15) by
- AS8PR08MB5991.eurprd08.prod.outlook.com (2603:10a6:20b:29f::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 10:33:09 +0000
-Received: from MI3PEPF0000855D.eurprd05.prod.outlook.com
- (2603:10a6:290:3:cafe::5f) by MI1P293CA0029.outlook.office365.com
- (2603:10a6:290:3::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 10:33:09 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MI3PEPF0000855D.mail.protection.outlook.com (10.167.240.25) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Wed, 16 Dec 2026 10:33:09 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FdstRYvSV4kRpUvooF1dX+Jb0X3oY2ONhOdphPOr0tFw4iok5jzNFhAT0Cgf1B5TWG309K152KgNay3tMWPJfwjiDrX9GWM0WranBIy0iLoXOkg0VH16f4vAWW05l3CKyKZlDVSv4Cg+o7QJ6Tjp/fcPOYxNWQ/8lfwWZgZqAAQFBUAO6syVrZvqXHiPYOscAUSntDI7fJic06EPzimbWX7CfS7SZ+Nfi3NAG2WU9ntBfkaAVFJ3QwMoX9gCxjtHnRvrKT2Q2q5qgSxrZd6rg6hyOXcqI+xwlJ843rbzPyfNFPi6bv3rRhXxkoSG05jGqtRzuzbP1bbdyDog7dx4Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=c9+pOaymlMXCrlalCeW2YpJS/G85j8ftaSe8Q4CsR4U=;
- b=HtlsBANAAL826WVpNLTzk98fb9uIVndw8XXcwjvRcMxLLhrY6EqxydegUKI0hKlkHGJ+1caw0QhpC17QBilGgIDxXIFHmfoox4Rj/9OHOXXI4sHqexot3itBTL0Cw/b9R+vSkyoXdHekIBBEQPNqfcfy0XJ8yBPm2ogj5W7cXrNQ+5dta45GH/XtrJFPwhy6BT+sT/Jt4XMpkp2UNrZdmreSdgf8BswDnVvuEP8DFOTxMYOqSMwxT3exrYi6olXu5AHoELq47aU9winbTBt/J60SgJS29eJZ2CPC/9F1zFCN0nZSBapEcOzNx/DfipGuC4Y6PxeYoFpiNvPNR23UnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=c9+pOaymlMXCrlalCeW2YpJS/G85j8ftaSe8Q4CsR4U=;
- b=RXhJu22T17kspcpGbm+JcQizAbqrYcPOyjfvlPUmv6Tgjag6UNyxHaMyiZwvz/scQNiFSVdWGCJWEAIyUxKKRMUBpo01HoRwaH6w2LQ8ZXi6IpNwR9sDKxxjroczNdUok+GZICqpa5AgkpwLMeOPThQzP+L5SnFRonn77vc3S6A=
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-Received: from BESPR08MB999898.eurprd08.prod.outlook.com
- (2603:10a6:b10:109::23) by GV2PR08MB119772.eurprd08.prod.outlook.com with
- HTTP via P2P; Wed, 16 Dec 2026 10:32:35 +0000
-Received: from BESPR08MB999898.eurprd08.prod.outlook.com
- ([fe80::d62a:5300:bc89:9f62]) by BESPR08MB999898.eurprd08.prod.outlook.com
- ([fe80::d62a:5300:bc89:9f62%6]) with mapi id 15.21.0709.005; Wed, 16 Dec 2026
- 10:32:35 +0000
-Message-ID: <350a8a73-5313-4bca-85e9-9fe11d170b9c@arm.com>
-Date: Wed, 16 Dec 2026 11:32:33 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 00/13] CPER: Add Memory Error Section 2 support
-From: Pierre Gondois <pierre.gondois@arm.com>
-To: linux-kernel@vger.kernel.org, Borislav Petkov <bp@alien8.de>,
- Yazen Ghannam <Yazen.Ghannam@amd.com>
-Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>, James Morse
- <james.morse@arm.com>, Mark Brown <broonie@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- Tony Luck <tony.luck@intel.com>, Hanjun Guo <guohanjun@huawei.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Shuai Xue <xueshuai@linux.alibaba.com>,
- Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
- Pawel Chmielewski <pawel.chmielewski@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
- "Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
- Terry Bowman <terry.bowman@amd.com>, Dan Williams <djbw@kernel.org>,
- Morduan Zang <zhangdandan@uniontech.com>, Breno Leitao <leitao@debian.org>,
- linux-acpi@vger.kernel.org, linux-edac@vger.kernel.org,
- acpica-devel@lists.linux.dev
-References: <20261130170438.323355-1-pierre.gondois@arm.com>
- <9ba6d277-d1e4-4a59-a1cb-fd35e1235fa2@arm.com>
-Content-Language: en-US
-In-Reply-To: <9ba6d277-d1e4-4a59-a1cb-fd35e1235fa2@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: LO4P265CA0028.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2ae::20) To BESPR08MB999898.eurprd08.prod.outlook.com
- (2603:10a6:b10:109::23)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CISG2otr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49BA01F01564;
+	Thu, 17 Dec 2026 15:03:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797519787;
+	bh=JOW+7K7+445PAngByQOIV/RBAogTwJC8svQtwoXBsOY=;
+	h=From:Date:Subject:To:Cc;
+	b=CISG2otrwGb/wE1djpuaseeYxIEyqBxWflO5BkCJEnkKQh7xfKW/QtJZCxahUbO5F
+	 94/WFR0O5q9tJltL45ax1juvqQMi4zqy4ZNU50KayKs2Nn2Vbiqy/2PX6fkPZM8aAh
+	 THAbd9p28EVsN7iATRVYWDr/zwo6uqD2xo5R4KWxpOYs9/SwTRRezGtgrp97FTcNtg
+	 EcIMkOI3HfT4M1nfDXYLED2KxFvSY2wqNlDfe4VClLr2/bXdQbZKH9v7katjgFpjvo
+	 9moHOkggIeFO8NX85MF1zdSQmm2cAO0zWkxTHsbSxJKrWQlObwvMk88gTA9AeRyzVW
+	 ZDkFKwN/qJaVw==
+From: Mark Brown <broonie@kernel.org>
+Date: Thu, 17 Dec 2026 14:49:24 +0000
+Subject: [PATCH] mailbox: pcc: Preserve 32-bit minimum turnaround time
 X-Mailing-List: acpica-devel@lists.linux.dev
 List-Id: <acpica-devel.lists.linux.dev>
 List-Post: <mailto:acpica-devel@lists.linux.dev>
@@ -159,174 +52,63 @@ List-Unsubscribe: <mailto:acpica-devel+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:acpica-devel+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic:
-	BESPR08MB999898:EE_|GV2PR08MB119772:EE_|MI3PEPF0000855D:EE_|AS8PR08MB5991:EE_
-client-request-id: 950ece2f-ab79-4618-bc8c-268dfbcc5b89
-request-id: 4ff912c5-bcb0-4c51-0c4f-08df5b5fe643
-X-MS-Office365-Filtering-Correlation-Id: 8add5366-ab42-49f8-c80d-08df5b5ffa98
-X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
-x-checkrecipientrouted: true
-NoDisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|376014|23010399003|7416014|366016|1800799024|11063799006|56012099006|4143699003|6133799003|261009223027099003|18002099003|22082099003|261022105027099003|261022075727099003|261026121527099003|261102123227099003|261028144727099003|261026140227099003|261022113327099003|261021121427099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info-Original:
- rRdDTcrv2cb+4B6V7mxZXz2MgIGt9kd3l471TXI/E8ljRbnI4FeF+FLaCNgf1c++m9JHlmNcAuggjTbA/0BXxkppPRolE++sZ79s8T0xwcUNVDCg5W5BpUK8yPpo6s0OIF0tdBcCc3eXjchLGkUDjpB4c9gvbA12sqjUwlMP/ze7TSzRfTBcJP234IyFGkorWsMMV+KrgxYnbsY0gA6krS7tKz0ufqZIiikNH7NWTAY/G8+ZCcrh9TEzeCmq52BSwKoN2drZN77BCbButq+ggjYkoTGGW4do5nL3RO2gfeP6pCFS8lrAf0ACde7W1wpnFZZ+nurHW8RbkuURefZ6R6M+7FipOF3Dlsn3SYjG8xO6GlsImUUchwslglkTbBOkJqyp1fDPmjUd1A0MUy3ETFaIYxx6vSXPr12evkHoqc/ka28ieZXR0pKuUthRgD82rj618Fxs4woE2TzZcwxmjjGxiJA5GO2VywrRtUvX8lv+oCvotB+W7jeVE/hrSM9v6awoRIzCBGbfFphsncNW03OwSLvaw/NuVGKIE8gfFjhfF3gM5hYBoUMm/A2EAFaUsD0ilRDPNX2VCc4FRyeWLkyqgwnNvrlT3DVMDuWul7gLr7ByAt9zfTMoQNfEIOGA
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(7416014)(366016)(1800799024)(11063799006)(56012099006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(261022105027099003)(261022075727099003)(261026121527099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022113327099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-Exchange-RoutingPolicyChecked:
- ODLuiCgG6MfBZCgSkEGxxr+UybM8mHNWoJGo2BE4ymjN5Zo+2eP3EuiQNXSrK1r42DRzDBgaHQg/b/kZDf3Gek+QqKipSdPykLaNiBp0fvnSh7oFQr/wyltQfmu1bL5U/GrhsUsSGGq0s9QomLXkkFxVJo24tHp3eIPgNSi4iHrHKwH1sCDnRRVcFh3BRahXSsC4YKSp8nlcuGkFmKQkkxtc436KOk4QPpPuGiv3PwDOM1mvhB14tYijw2DMAXO8kfy2CmKESsa/J0D/yI8NYKJ3b06/xIMAqfTgT6tR826LnYe6D308wp0xaC6pUB2SyeqwdZOu9qggYkxTzxNkhg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR08MB119772
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- MI3PEPF0000855D.eurprd05.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	4ff912c5-bcb0-4c51-0c4f-08df5b5fe643
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|14060799003|82310400026|23010399003|1800799024|36860700016|35042699022|376014|7416014|11063799006|56012099006|4143699003|261009223027099003|6133799003|13003099007|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022113327099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	/fJCq2tjWyD3LTGwCHckZjUalbCK5vy3GaJAwDM9b6FGdOBvxzEr+S7/6vpSwTIaII8etoc4hYLqtCf32Qv2LeeFhH8KGwtO4ftdWCBPxJ90Kw29HvdYbK5fQIFleen6qMXevvHzF+vqda/PT0xi2QBCWSOoai1mwS5ySdHLV8VWqNM7pom+3ENaFatzP2gJnjE+5CFXMc3h7yQ5ZQWB06oN0Ih13KQqKKHO1Jb+8GmFzO/kVVn2Tv9iPheyNYA8Vfly2kNUUFNi1SJg7BY47y3NaBqEqFiyI5h5nw0pftFypV293XLDJXr2jSLZG22osynRQ5CnwzqbyFArCrer3q2xLz82h3xyILUSkaZ0wglDEo4KoqlrmogpledeE4FVFJgm/Y7j9Y3Nxmt6BRK+qlko6RegAn0Q/R8G3a4B4bNqFJzklfkJkRvJx5NilpwQ/fFJ1hRVnFpmoKsAQoCTP9SZF7Lq3GeTIamQTMADlknFHKYSbcMGLs5fgtPVKcB83gMqDgGnPmMVRB0pOB5hxsnR6ajxnRyqmSyWgtHe8KuKT/5nbQBr8PcMRqlJwhJDEdx6jM3Yg7jUj12Kof++OqaBwO0VRBjp8zOJAdpE+dXFpmURbHuu9UF8gB6WHVFLWGViKF1iYNEmaGA0bH84nMIGzEkp82ZNALvOy0navm4=
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(14060799003)(82310400026)(23010399003)(1800799024)(36860700016)(35042699022)(376014)(7416014)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(13003099007)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	IA6D8sNUq4gywM2bsLSdBZM/aC0SyDxQkat4n+LRmM/4MHP1Ai4E7EzAlTUGgxbTTRImn8uOnusqv5VFOWfhNSQheJRxiljhxKhdIaYZMQlmL1YfNlFendrpZ2XQinYM5R40bTYo8YmFZy7OJy7jlli8n8XHdzKJH+TCofCfpgF+jykYGXj/qN5XpYUxSqanV4RntTZiBdkMKllJ4u9+ocIWzi9bM320clMqM8beINe17LHM1RNhkBmPNkO1hSoKyPGS3VN4MI4fSop17qvmcUAws7IoRSd0mEpvjoAHbjrnx8/EH1g/CrepNfPgi66qV4TLabT98MQ3UObiXtGayEPgY7J4nIvr5RE60opiNRqpXDJMdtgy2SoUD3t44dKVr4FrYd2cPKDP00kCwRpvZJR/TGKpe9JFOfHtOiP4d9tiqShm2191FaGdu12FwArJ
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:33:09.2278
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8add5366-ab42-49f8-c80d-08df5b5ffa98
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF0000855D.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB5991
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-mailbox-pcc-32-bit-v1-1-90cb82a1e96e@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAHT2I2sC/yXMTQ7CIBBA4auQWTtJGZL6cxXTBeCoY1oggKYJ6
+ d3FuvwW7zUonIULXFSDzB8pEkOHPijwTxsejHLrBhpo1KRHXKzMLq6YvEdD6KTiic2ZjoOxzjL
+ 0MGW+y7pPr9Pf5e1e7OvvBNv2BdpLRWt2AAAA
+X-Change-ID: 20261216-mailbox-pcc-32-bit-8e392703abae
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>, 
+ Pawel Chmielewski <pawel.chmielewski@intel.com>, 
+ Len Brown <lenb@kernel.org>, Jassi Brar <jaswinder.singh@linaro.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>
+Cc: linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev, 
+ Mark Brown <broonie@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=wkbhWy+IYbEuoT/1uF2JJiTfcKaPNuEcbV0eEpaYa3M=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVfy53+K1xlPvN4Q0nnVVulRVsfXC6f3XKO7E/R8zk/
+ 4Us9NKQ6ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBENvoz/I9c8kBJWE7dZmu/
+ l9HleKZ93scVGf8lhPCtZf91z+VrtiQjwx1p4e47hekv+adcWH1087Gq23/ZecNPmBjwPJnyv5j
+ RhxkA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+PCCT type 3, 4 and 5 subspaces encode Minimum Request Turnaround Time in
+32 bits, but pcc_mbox_chan stores only 16 bits as used by type 0. Values
+above 65535 microseconds are truncated before PCC clients can use them.
 
-On 12/8/26 10:03, Pierre Gondois wrote:
-> Hello Yazen and Borislav,
->
-> Would it be possible to get some feedback on this newly re-ordered 
-> patchset ?
->
-Gentle ping
+Widen the channel field so clients receive the value provided by the
+platform.
 
-> Regards,
-> Pierre
->
-> On 11/30/26 18:03, Pierre Gondois wrote:
->> The CPER Memory Error Section allows to report memory related
->> hardware errors. To support:
->> - up to 64GiB DIMMs
->> - DDR4 (bank group and address) and stacked 3DS technology (Chip ID)
->> the record was introduced a short-term solution:
->> - Validation Bit18 "Extended Row Bit 16 and 17 Valid"
->> - an "Extend" field at offset 73.
->> and a long term solution: a new CPER Memory Error Section 2 record.
->> The new CPER record was introduced in UEFI 2.5 spec release
->> (February, 2015).
->>
->> This patchset aims to add support for this record for existing/future
->> platforms that might/will use it.
->>
->>
->> The support is mostly duplicated from Memory Error Section handling.
->> Other than differences coming from the content of  Memory Error
->> Section 1 and 2, differences in the support are:
->>
->> - v2 do not rely on a compact "struct cper_mem_err_compact" struct.
->> This structure was used to support older versions of the Memory
->> Error Section (1). This is not needed for the new structure.
->>
->> - The compact version is also used by the tracing framework.
->> To avoid relying and propagating a non-standard record format,
->> through trace event (cf. extlog_mem event) the new trace event
->> prints each field individually.
->>
->> The last patch of the serie was only build-tested due to the
->> absence of relevant hardware. apei_mce_report_mem_error() and
->> arch_apei_report_mem_error() implementations were also removed since
->> last version.
->>
->> It will also require a proper handling from the rasdaemon. Applying
->> this last patch without rasdaemon support will silent the reports of
->> Memory Error Section 2 error, cf. ras_userspace_consumers() check.
->>
->> Future:
->> - _OSC support (if agreed)
->> - Addition of arm64 tracepoints
->> https://lore.kernel.org/lkml/20261023170405.000060b8@oss.qualcomm.com/
->> - Emission of lossy CPER Mem error v1 tracepoints for legacy userspace
->>    tools
->> https://lore.kernel.org/lkml/at0rs4parlHFGI7k@hu-ashoraj-lv.qualcomm.com/ 
->>
->>
->>
->> RFC: 
->> https://lore.kernel.org/all/20260929074659.2587216-1-pierre.gondois@arm.com/#t
->> V1: 
->> https://lore.kernel.org/all/20261019145643.1877246-1-pierre.gondois@arm.com/
->> - Corrections from Jonathan's review
->> - New patch:
->>      [PATCH v2 4/6] EDAC/ghes: Extract error report initialization
->> - Last patch not in RFC as it has been reviewed by Jonathan@
->>      [PATCH v2 6/6] ACPI: extlog: add Memory Error Section 2 trace event
->> V2:
->> - Updated ghes_edac_init_error() to ghes_edac_init_error_desc(),
->>    which now only acts on the input "struct edac_raw_error_desc"
->>    + added lockdep_assert_held() to ghes_edac_init_error_desc()
->> - Accumulate failures with "queued |=" in ghes_do_proc()
->> - New PATCH:
->>    [PATCH v3 5/7] ACPI: APEI: Extract common memory failure handling
->>
->> V3:
->> - Added <linux/bits.h> include
->> - Used pr_warn_rate_limited()
->> - Removed one warn for smbios handle overflow
->> - Replaced __string() -> __string_len() in trace event
->>
->> Added patch to us scnprintf():
->> - cper: Return actual bytes written by DIMM location helpers
->> Added patches to increase buffer size and prevent overflows:
->> - EDAC/ghes: Small buffer fixes for mem other_detail helpers
->> - efi/cper: Pass buffer length to memory location helpers
->> - efi/cper: Pass buffer length to DIMM location helpers
->>
->> V4:
->> - Re-order patches + split patches following the suggestion at:
->> https://lore-kernel.gnuweeb.org/linux-edac/20261124151417.GB2156781%40yaz-khff2.amd.com/ 
->>
->> - Update of the commit message following the new split.
->> - No code changes once the serie is applied.
->>
->> Pierre Gondois (13):
->>    efi/cper: Prevent buffer overflows in cper_dimm_err_location()
->>    efi/cper: Prevent buffer overflows in cper_mem_err_location()
->>    EDAC/ghes: Rationalize buffer usage in for mem other_detail helper
->>    efi/cper: Use BIT_ULL() for processor and memory validation bits
->>    EDAC/ghes: Extract error report initialization
->>    ACPI: APEI: Extract common memory failure handling
->>    efi/cper: Add Memory Error Section 2 structures
->>    efi/cper: Increase memory error record buffer size
->>    efi/cper: Add helpers to handle Memory Error Section 2
->>    ACPI: APEI: Handle Memory Error Section 2 records in GHES
->>    EDAC/ghes: Increase memory error location and detail buffers
->>    EDAC/ghes: Handle Memory Error Section 2 records
->>    ACPI: extlog: Add Memory Error Section 2 trace event
->>
->>   drivers/acpi/acpi_extlog.c  |   6 +
->>   drivers/acpi/apei/ghes.c    |  58 ++++++++--
->>   drivers/edac/ghes_edac.c    | 211 ++++++++++++++++++++++++++++--------
->>   drivers/firmware/efi/cper.c | 137 ++++++++++++++++++++---
->>   drivers/ras/ras.c           |   1 +
->>   include/acpi/ghes.h         |   2 +
->>   include/linux/cper.h        | 138 ++++++++++++++++-------
->>   include/linux/edac.h        |   2 +-
->>   include/ras/ras_event.h     | 102 +++++++++++++++++
->>   9 files changed, 548 insertions(+), 109 deletions(-)
->>
->> -- 
->> 2.43.0
+Fixes: c45ded7e1135 ("mailbox: pcc: Add support for PCCT extended PCC subspaces(type 3/4)")
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ include/acpi/pcc.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/acpi/pcc.h b/include/acpi/pcc.h
+index 840bfc95bae3..8b8f088b3236 100644
+--- a/include/acpi/pcc.h
++++ b/include/acpi/pcc.h
+@@ -16,7 +16,7 @@ struct pcc_mbox_chan {
+ 	u64 shmem_size;
+ 	u32 latency;
+ 	u32 max_access_rate;
+-	u16 min_turnaround_time;
++	u32 min_turnaround_time;
+ };
+ 
+ /* Generic Communications Channel Shared Memory Region */
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm master
+change-id: 20261216-mailbox-pcc-32-bit-8e392703abae
+
+Best regards,
+--  
+Mark Brown <broonie@kernel.org>
+
